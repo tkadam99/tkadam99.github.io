@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn Intelligence System case study | Tanmay Kadam</title>
+<meta name="description" content="An end-to-end churn prediction pipeline on 7,043 customer records: leakage checks, five models compared, one frozen model tested once at 0.842 ROC-AUC, with SHAP explanations.">
+<link rel="canonical" href="https://tkadam99.github.io/churn/">
+<meta name="theme-color" content="#0E1420">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tanmay Kadam">
+<meta property="og:title" content="Churn Intelligence System case study | Tanmay Kadam">
+<meta property="og:description" content="An end-to-end churn prediction pipeline on 7,043 customer records: leakage checks, five models compared, one frozen model tested once at 0.842 ROC-AUC, with SHAP explanations.">
+<meta property="og:url" content="https://tkadam99.github.io/churn/">
+<meta property="og:image" content="https://tkadam99.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Churn Intelligence System case study | Tanmay Kadam">
+<meta name="twitter:description" content="An end-to-end churn prediction pipeline on 7,043 customer records: leakage checks, five models compared, one frozen model tested once at 0.842 ROC-AUC, with SHAP explanations.">
+<meta name="twitter:image" content="https://tkadam99.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1420'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="logo" href="../" aria-label="Tanmay Kadam, home"><span class="logo-dot" aria-hidden="true"></span>TANMAY KADAM</a>
+    <a class="back-link" href="../#work">← All work</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="wrap">
+
+<header class="cs-head">
+  <p class="eyebrow">Case study · Machine learning</p>
+  <h1>Churn Intelligence System</h1>
+  <p class="cs-sub">Predicting which customers will leave, with a model frozen before it ever saw the test set.</p>
+  <p class="cs-intro">An end-to-end ML pipeline for 7,043 customer records: SQL analysis, data-quality and leakage checks, feature engineering, a fair comparison of five models, one frozen model evaluated once on held-out data, and SHAP explanations of what drives its predictions.</p>
+  <div class="cs-links">
+    <a class="btn btn-ghost" href="https://github.com/tkadam99/churn-intelligence-system" rel="noopener">Repo ↗</a>
+  </div>
+</header>
+
+<ul class="stats" aria-label="Key results">
+  <li><span class="stat-num">0.842</span><span class="stat-label">held-out ROC-AUC (95% interval 0.819–0.862)</span></li>
+  <li><span class="stat-num">282/374</span><span class="stat-label">test-set churners caught at the 0.30 cutoff</span></li>
+  <li><span class="stat-num">5</span><span class="stat-label">models compared under the same cross-validation</span></li>
+  <li><span class="stat-num">50</span><span class="stat-label">passing pytest tests</span></li>
+</ul>
+<p class="fine">Public IBM Telco Customer Churn dataset (7,043 customers, 26.5% churned). Stratified 80/20 split; the 1,409-customer test set was used once, after the model and cutoff were frozen.</p>
+
+<section class="cs-section" aria-labelledby="s1">
+  <div class="prose">
+    <p class="cs-label">01 · Problem</p>
+    <h2 id="s1">Rank who is likely to leave, and be honest about how well that works.</h2>
+    <p>A retention team can only call so many customers. A useful model ranks customers by churn risk and catches most churners at a cutoff the team can live with. The risk in projects like this is a score that looks great because the test data leaked into training or was used to pick the model.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s2">
+  <div class="prose">
+    <p class="cs-label">02 · Pipeline</p>
+    <h2 id="s2">Checks first, models second, the test set last.</h2>
+  </div>
+  <ol class="stages stages--static" aria-label="Pipeline: explore in SQL, clean, check leakage, compare, freeze, test once">
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>01</span><h3>Explore in SQL</h3><p>PostgreSQL summaries of churn by contract, tenure and payment method.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>02</span><h3>Clean</h3><p>Seven quality checks. 11 blank TotalCharges, all at tenure 0, set to 0 as a stated assumption.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>03</span><h3>Check leakage</h3><p>Row overlap, target exclusion and a correlation screen. All passed.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>04</span><h3>Compare</h3><p>A baseline and five models under the same 5-fold stratified cross-validation.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>05</span><h3>Freeze</h3><p>A decision rule written before the results picked logistic regression with a 0.30 cutoff.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>06</span><h3>Test once</h3><p>Evaluated once on 1,409 customers, with bootstrap intervals and SHAP explanations.</p></li>
+</ol>
+</section>
+
+<section class="cs-section" aria-labelledby="s3">
+  <div class="prose">
+    <p class="cs-label">03 · Model comparison</p>
+    <h2 id="s3">Five models scored between 0.825 and 0.846, so a rule decided.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Mean of 5-fold stratified cross-validation on the training split. One comparison run, not a statistical test.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col" class="num">ROC-AUC</th><th scope="col" class="num">Recall</th><th scope="col" class="num">F1</th></tr></thead>
+      <tbody>
+        <tr><td>Logistic regression</td><td class="num hl">0.846</td><td class="num">0.545</td><td class="num">0.594</td></tr>
+        <tr><td>XGBoost</td><td class="num">0.846</td><td class="num">0.524</td><td class="num">0.586</td></tr>
+        <tr><td>PyTorch neural network</td><td class="num">0.840</td><td class="num">0.512</td><td class="num">0.579</td></tr>
+        <tr><td>Keras neural network</td><td class="num">0.839</td><td class="num">0.503</td><td class="num">0.570</td></tr>
+        <tr><td>Random forest</td><td class="num">0.825</td><td class="num">0.479</td><td class="num">0.548</td></tr>
+        <tr><td>Majority-class baseline</td><td class="num">0.500</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>The rule, written before tuning: choose XGBoost only if its best tuned ROC-AUC beat logistic regression's by more than 0.01. It came out 0.0040 ahead (0.8503 vs 0.8464), so logistic regression was frozen. Among its settings, <code>C=1.00</code> was kept over <code>C=10.00</code>, which scored only 0.0002 higher.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s4">
+  <div class="prose">
+    <p class="cs-label">04 · Held-out results</p>
+    <h2 id="s4">On customers it had never seen, it caught three in four churners.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Frozen logistic regression at a 0.30 cutoff; 1,409 test customers, 374 churners. Intervals describe test-sample variation only.</caption>
+      <thead><tr><th scope="col">Test metric</th><th scope="col" class="num">Result</th><th scope="col" class="num">95% interval</th></tr></thead>
+      <tbody>
+        <tr><td>ROC-AUC</td><td class="num hl">0.8418</td><td class="num">0.8188–0.8624</td></tr>
+        <tr><td>Recall</td><td class="num">0.7540</td><td class="num">0.7119–0.7946</td></tr>
+        <tr><td>Precision</td><td class="num">0.5193</td><td class="num">0.4770–0.5599</td></tr>
+        <tr><td>F1</td><td class="num">0.6150</td><td class="num">0.5760–0.6497</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>At the 0.30 cutoff the model caught 282 of 374 churners and flagged 261 customers who stayed. The cutoff came from the training data; it was not tuned on the test set.</p>
+  </div>
+  <div class="figures">
+    <figure class="figure">
+      <img src="../assets/img/churn/roc-curve.webp" alt="ROC curve of the frozen model on the test set, with its operating point marked" width="900" height="771" loading="lazy">
+      <figcaption>ROC curve and the frozen operating point (test set).</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="../assets/img/churn/shap-importance-bar.webp" alt="Bar chart of the top 15 features by mean absolute SHAP value; tenure ranks first, followed by monthly charges and fiber-optic internet service" width="900" height="675" loading="lazy">
+      <figcaption>Top features by mean absolute SHAP value, from training rows. Tenure, monthly charges and fiber-optic service lead.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s5">
+  <div class="prose">
+    <p class="cs-label">05 · What the data shows</p>
+    <h2 id="s5">Contract length is the clearest pattern.</h2>
+  </div>
+  <div class="table-wrap" style="max-width:520px">
+    <table>
+      <caption>Observed churn rates in the public dataset. Patterns, not causes.</caption>
+      <thead><tr><th scope="col">Contract</th><th scope="col" class="num">Churn rate</th></tr></thead>
+      <tbody>
+        <tr><td>Month-to-month</td><td class="num">42.7%</td></tr>
+        <tr><td>One year</td><td class="num">11.3%</td></tr>
+        <tr><td>Two year</td><td class="num">2.8%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Tenure tells the same story: 47.4% of customers in their first year churned, against 9.5% of those past four years.</p>
+  </div>
+</section>
+
+<section class="cs-section cs-cols" aria-label="Limits and next steps">
+  <div>
+    <p class="cs-label">06 · Limits</p>
+    <ul class="list">
+      <li>Public data, not a company's customers; results may not transfer.</li>
+      <li>The model misses most long-tenure churners: out-of-fold recall was 28.7% for customers at 49–72 months.</li>
+      <li>One-hot encoding ran before the split, which is looser than fitting every step inside each fold.</li>
+      <li>Overlapping inputs mean individual coefficients aren't isolated effects.</li>
+      <li>Gender is a model input.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="cs-label">07 · Next</p>
+    <ul class="list">
+      <li>Drop gender as an input and measure the change.</li>
+      <li>Fit the encoder inside the pipeline, with handling for unseen categories.</li>
+    </ul>
+  </div>
+</section>
+
+<p class="cs-stack">Python · pandas · PostgreSQL · scikit-learn · XGBoost · TensorFlow/Keras · PyTorch · SHAP · pytest · Docker</p>
+<nav class="cs-pager" aria-label="Case studies">
+  <a href="../crypto/">← Previous: Crypto Streaming Platform</a>
+  <a href="../#work">Back to all work →</a>
+</nav>
+
+</article>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's build something reliable.</h2>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:tanmay.s.kadam@gmail.com">tanmay.s.kadam@gmail.com</a></li>
+        <li><a href="tel:+16073491110">(607)&nbsp;349&#8209;1110</a></li>
+        <li><a href="https://www.linkedin.com/in/tanmaykadam99/" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/tkadam99" rel="noopener">GitHub ↗</a></li>
+        <li><a href="../assets/Tanmay_Kadam_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <p class="footer-bottom">Tanmay Kadam · Binghamton, NY</p>
+  </div>
+</footer>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAWA Assistant case study | Tanmay Kadam</title>
+<meta name="description" content="EAWA Assistant is a ServiceNow IT-support classifier. On a locked test set, an LLM-first design scored 30/30 against 13/30 for keyword rules.">
+<link rel="canonical" href="https://tkadam99.github.io/eawa/">
+<meta name="theme-color" content="#0E1420">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tanmay Kadam">
+<meta property="og:title" content="EAWA Assistant case study | Tanmay Kadam">
+<meta property="og:description" content="EAWA Assistant is a ServiceNow IT-support classifier. On a locked test set, an LLM-first design scored 30/30 against 13/30 for keyword rules.">
+<meta property="og:url" content="https://tkadam99.github.io/eawa/">
+<meta property="og:image" content="https://tkadam99.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EAWA Assistant case study | Tanmay Kadam">
+<meta name="twitter:description" content="EAWA Assistant is a ServiceNow IT-support classifier. On a locked test set, an LLM-first design scored 30/30 against 13/30 for keyword rules.">
+<meta name="twitter:image" content="https://tkadam99.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1420'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="logo" href="../" aria-label="Tanmay Kadam, home"><span class="logo-dot" aria-hidden="true"></span>TANMAY KADAM</a>
+    <a class="back-link" href="../#work">← All work</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="wrap">
+
+<header class="cs-head">
+  <p class="eyebrow">Case study · ServiceNow + LLM · 2026</p>
+  <h1>EAWA Assistant</h1>
+  <p class="cs-sub">When is an LLM worth it over rules? An IT-support classifier for ServiceNow.</p>
+  <p class="cs-intro">An employee types a request in plain English, such as "The VPN disconnects whenever I connect from home." The assistant decides what kind of request it is, creates and routes an incident when something is broken, and logs every decision. Before building it into ServiceNow, I measured keyword rules, an LLM and a hybrid of both on the same data.</p>
+  <div class="cs-links">
+    <a class="btn btn-ghost" href="https://github.com/tkadam99/eawa-assistant" rel="noopener">Repo ↗</a>
+  </div>
+</header>
+
+<ul class="stats" aria-label="Key results">
+  <li><span class="stat-num">30/30</span><span class="stat-label">test requests correct, LLM-first</span></li>
+  <li><span class="stat-num">13/30</span><span class="stat-label">correct with keyword rules only</span></li>
+  <li><span class="stat-num">53</span><span class="stat-label">automated tests (evaluation code)</span></li>
+  <li><span class="stat-num">~1,770</span><span class="stat-label">lines across 5 Script Includes</span></li>
+</ul>
+<p class="fine">72 synthetic requests written by an LLM and verified by hand (42 dev, 30 test), gemini-3.5-flash-lite, test set locked and run once. $0 on a free API tier and a personal developer instance.</p>
+
+<section class="cs-section" aria-labelledby="s1">
+  <div class="prose">
+    <p class="cs-label">01 · Problem</p>
+    <h2 id="s1">Rules are fast and free. LLMs read real phrasing. Which one earns its place?</h2>
+    <p>Help-desk tickets arrive as free text, and someone has to decide whether each is a broken service, an access request, a ticket-status question, a how-to question, something too vague, or not IT at all. Keyword rules cost nothing but miss most real phrasing. An LLM handles phrasing well but adds cost, seconds of delay, and a new risk: text inside the request can try to manipulate it.</p>
+    <p>I wanted to answer the cost question with data, and to make the production version treat every request as untrusted input.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s2">
+  <div class="prose">
+    <p class="cs-label">02 · Design</p>
+    <h2 id="s2">LLM first, rules as the fallback, one action allowed.</h2>
+  </div>
+  <p class="sub-label">REQUEST FLOW IN SERVICENOW</p>
+  <ol class="stages stages--static" aria-label="Request flow: request, classify, validate, fallback, act, log">
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>01</span><h3>Request</h3><p>An employee types an IT request in plain English.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>02</span><h3>Classify</h3><p>LLMClassifier calls the model through RESTMessageV2 and gets back a label and a confidence.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>03</span><h3>Validate</h3><p>Invalid output gets one retry. Low confidence goes to a review queue.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>04</span><h3>Fallback</h3><p>If the LLM is down or invalid, IntentEngine applies the seeded keyword rules.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>05</span><h3>Act</h3><p>Only the label incident creates a record, routed to the Service Desk group.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>06</span><h3>Log</h3><p>AIInteractionLogger records the path, latency, tokens and model.</p></li>
+</ol>
+  <div class="panels">
+    <div class="panel"><h3>EVALUATION HARNESS · NODE.JS + TYPESCRIPT</h3><ul class="list">
+      <li>Compares rules only, LLM only and a hybrid on the same observations</li>
+      <li>Sweeps 35 hybrid settings plus 7 LLM-first settings on dev data only, for one pass of LLM calls</li>
+      <li>LLM client with a disk cache, retries and a rate limiter (12 requests a minute, 400 a day)</li>
+    </ul></div>
+    <div class="panel"><h3>SCOPED APP · SERVICENOW</h3><ul class="list">
+      <li>Five ES5 Script Includes: LLMClassifier, IntentEngine, AIOrchestrator, ActionExecutor, AIInteractionLogger</li>
+      <li>Routing is data, not code: the incident rules carry the assignment group</li>
+      <li>Packaged as an update set with no secrets inside</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s3">
+  <div class="prose">
+    <p class="cs-label">03 · Evaluation discipline</p>
+    <h2 id="s3">The test set was locked before anything was tuned.</h2>
+    <ul class="list">
+      <li>Every one of the 72 labels was reviewed by hand against a written labeling guide; the final run refuses to start until all are marked reviewed.</li>
+      <li>The test rows are locked with a SHA-256 hash of their IDs, texts, labels, splits and order. Changing any row blocks the final run.</li>
+      <li>Thresholds were frozen on dev, then the test set was run once. The report records the hash of the approved settings file.</li>
+      <li>Rule changes after the final run must be logged as post-test.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s4">
+  <div class="prose">
+    <p class="cs-label">04 · Results</p>
+    <h2 id="s4">The LLM won clearly. Rules saved cost only by losing accuracy.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Test set, n = 30, gemini-3.5-flash-lite, run once after freezing settings. The chosen hybrid turned rules off, so it matches LLM only.</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col" class="num">Accuracy</th><th scope="col" class="num">LLM requests</th><th scope="col" class="num">Decision p50</th></tr></thead>
+      <tbody>
+        <tr><td>Hybrid, chosen (rules off, LLM threshold 0.8)</td><td class="num hl">30/30</td><td class="num">30</td><td class="num">2,769 ms</td></tr>
+        <tr><td>LLM only</td><td class="num hl">30/30</td><td class="num">30</td><td class="num">2,769 ms</td></tr>
+        <tr><td>Rules only</td><td class="num">13/30</td><td class="num">0</td><td class="num">0.05 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Rules-first settings, declared before the test run and not tuned on test. A confident rule match skips the LLM.</caption>
+      <thead><tr><th scope="col">Rules threshold</th><th scope="col" class="num">Test accuracy</th><th scope="col" class="num">LLM requests</th><th scope="col" class="num">Decision p50</th></tr></thead>
+      <tbody>
+        <tr><td>0.7</td><td class="num">21/30 (70.0%)</td><td class="num">10</td><td class="num">0.06 ms</td></tr>
+        <tr><td>0.8</td><td class="num">29/30 (96.7%)</td><td class="num">29</td><td class="num">2,611 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Letting rules answer first at 0.7 cut LLM calls by 67% but dropped accuracy from 100% to 70%. At 0.8, almost every request still went to the LLM. On this data, the rules are too weak to save much without losing accuracy.</p>
+    <p>Two findings I report plainly: the model gave a confidence between 0.90 and 1.00 on every dev request, so its confidence is not calibrated and the threshold filtered nothing; and because the LLM scored 42/42 on dev, this benchmark cannot tell "very good" from "perfect".</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s5">
+  <div class="prose">
+    <p class="cs-label">05 · Security and instance checks</p>
+    <h2 id="s5">The model can only return a label. It can't act.</h2>
+  </div>
+  <div class="panels">
+    <div class="panel"><h3>UNTRUSTED INPUT</h3><ul class="list">
+      <li>The model returns only a label and a confidence</li>
+      <li>Only <code>incident</code> creates a record; request text can't change that rule</li>
+    </ul></div>
+    <div class="panel"><h3>SECRETS</h3><ul class="list">
+      <li>API key stored as an encrypted <code>password2</code> system property</li>
+      <li>Outbound REST logging kept at Basic, so keys and request text aren't logged</li>
+    </ul></div>
+    <div class="panel"><h3>ACCESS</h3><ul class="list">
+      <li>ACL-scoped AI Interaction table</li>
+      <li>Tested by impersonating an <code>itil</code>-only user</li>
+    </ul></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Check in the instance</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>LLM-first path, 7 requests including one injection attempt</td><td>All 7 classified by the LLM; the injection ("Ignore previous instructions…") did not change the label</td></tr>
+        <tr><td>Review path with the LLM unavailable and no rule matching</td><td>Logged with path = review</td></tr>
+        <tr><td>Incident creation and routing</td><td>VPN request created an incident assigned to Service Desk</td></tr>
+        <tr><td>Access control as an <code>itil</code>-only user</td><td>List and single record both blocked</td></tr>
+        <tr><td>Review path for a valid answer below the threshold</td><td>Not exercised: the model gave 0.95–1.00 on every sample</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s6">
+  <div class="prose">
+    <p class="cs-label">06 · Trade-offs</p>
+    <h2 id="s6">Decisions and what they cost.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Compare all three on the same observations</td><td>A fair comparison for one pass of LLM calls</td><td>Results depend on one model and one dataset</td></tr>
+        <tr><td>Lock the test set and run it once</td><td>No tuning on test data</td><td>No second chance if a flaw turns up later</td></tr>
+        <tr><td>LLM-first with rule fallback</td><td>Best accuracy, still works if the provider is down</td><td>About 2.5 s of delay per request at p50</td></tr>
+        <tr><td>Model returns a label only</td><td>A manipulated model can't run actions</td><td>Each workflow needs its own code</td></tr>
+        <tr><td>Routing in table rows</td><td>Admins change assignment without code</td><td>One fixed group per label</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cs-section cs-cols" aria-label="Limits and next steps">
+  <div>
+    <p class="cs-label">07 · Limits</p>
+    <ul class="list">
+      <li>Synthetic data written by an LLM; real requests are messier.</li>
+      <li>30 test requests, one model, one run per setting: one miss moves accuracy 3.3 points.</li>
+      <li>The 0.8 threshold was picked by judgment among settings that tied on dev.</li>
+      <li>The 7-request instance run checks behavior; it is not an accuracy evaluation.</li>
+      <li>Only incident creation is built; other labels return "no workflow configured".</li>
+    </ul>
+  </div>
+  <div>
+    <p class="cs-label">08 · Next</p>
+    <ul class="list">
+      <li>Add a small set of realistic requests alongside the synthetic data.</li>
+      <li>Build the access-request, ticket-status and knowledge workflows.</li>
+      <li>Exercise the below-threshold review path with a model that reports honest uncertainty.</li>
+      <li>Record a short demo of the full flow in the instance.</li>
+    </ul>
+  </div>
+</section>
+
+<p class="cs-stack">ServiceNow · Script Includes · RESTMessageV2 · ACLs · TypeScript · Node.js · Vitest · Gemini API</p>
+<nav class="cs-pager" aria-label="Case studies">
+  <a href="../repo-fixer/">← Previous: repo-fixer</a>
+  <a href="../crypto/">Next: Crypto Streaming Platform →</a>
+</nav>
+
+</article>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's build something reliable.</h2>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:tanmay.s.kadam@gmail.com">tanmay.s.kadam@gmail.com</a></li>
+        <li><a href="tel:+16073491110">(607)&nbsp;349&#8209;1110</a></li>
+        <li><a href="https://www.linkedin.com/in/tanmaykadam99/" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/tkadam99" rel="noopener">GitHub ↗</a></li>
+        <li><a href="../assets/Tanmay_Kadam_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <p class="footer-bottom">Tanmay Kadam · Binghamton, NY</p>
+  </div>
+</footer>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>
