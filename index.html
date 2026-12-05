@@ -1,1241 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tanmay Kadam | Software Engineer</title>
-<meta name="description" content="Tanmay Kadam is a software engineer building reliable full-stack systems and data pipelines in Binghamton, NY.">
+<meta name="description" content="Tanmay Kadam is a software engineer who builds full-stack systems, data pipelines and LLM agents, and measures whether they work. M.S. Computer Science, Binghamton University. Available now.">
 <link rel="canonical" href="https://tkadam99.github.io/">
 <meta name="theme-color" content="#0E1420">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tanmay Kadam">
 <meta property="og:title" content="Tanmay Kadam | Software Engineer">
-<meta property="og:description" content="Tanmay Kadam is a software engineer building reliable full-stack systems and data pipelines in Binghamton, NY.">
+<meta property="og:description" content="I build software that proves it works, from enterprise UIs to AI agents that test their own fixes.">
 <meta property="og:url" content="https://tkadam99.github.io/">
 <meta property="og:image" content="https://tkadam99.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tanmay Kadam | Software Engineer">
-<meta name="twitter:description" content="Tanmay Kadam is a software engineer building reliable full-stack systems and data pipelines in Binghamton, NY.">
+<meta name="twitter:description" content="I build software that proves it works, from enterprise UIs to AI agents that test their own fixes.">
 <meta name="twitter:image" content="https://tkadam99.github.io/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='18' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1420'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Tanmay Kadam",
   "jobTitle": "Software Engineer",
-  "alumniOf": {
-    "@type": "EducationalOrganization",
-    "name": "SUNY Binghamton"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Binghamton",
-    "addressRegion": "NY"
-  },
-  "sameAs": [
-    "https://github.com/tkadam99",
-    "https://www.linkedin.com/in/tanmaykadam99/"
-  ]
+  "url": "https://tkadam99.github.io/",
+  "image": "https://tkadam99.github.io/assets/img/tanmay-kadam.jpg",
+  "email": "mailto:tanmay.s.kadam@gmail.com",
+  "telephone": "+1-607-349-1110",
+  "address": {"@type": "PostalAddress", "addressLocality": "Binghamton", "addressRegion": "NY", "addressCountry": "US"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Binghamton University, State University of New York"},
+  "hasCredential": [
+    {"@type": "EducationalOccupationalCredential", "name": "ServiceNow Certified System Administrator (CSA)"},
+    {"@type": "EducationalOccupationalCredential", "name": "ServiceNow Certified Application Developer (CAD)"},
+    {"@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Fundamentals (AZ-900)"}
+  ],
+  "knowsAbout": ["Software engineering", "React", "TypeScript", "LLM agents", "Model Context Protocol", "Kafka", "Machine learning", "ServiceNow"],
+  "sameAs": ["https://github.com/tkadam99", "https://www.linkedin.com/in/tanmaykadam99/"]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0E1420;
-    --bg-alt:#0B1019;
-    --surface:#161E2E;
-    --surface-2:#1C2536;
-    --border:#28324A;
-    --text:#EDEFF3;
-    --text-muted:#8B93A5;
-    --text-dim:#80899D;
-    --amber:#E8A33D;
-    --amber-dim:#8A661F;
-    --teal:#49C5B6;
-    --teal-dim:#2A6E66;
-    --radius:10px;
-    --maxw:1120px;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-
-  html{scroll-behavior:smooth; scroll-padding-top:90px;}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
-
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  a{color:inherit;text-decoration:none;}
-
-  ::selection{background:var(--amber);color:var(--bg);}
-
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--amber);
-    outline-offset:3px;
-    border-radius:4px;
-  }
-
-  .skip-link{
-    position:fixed;
-    top:8px;
-    left:8px;
-    z-index:200;
-    padding:10px 14px;
-    background:var(--amber);
-    color:var(--bg);
-    font-family:'JetBrains Mono',monospace;
-    transform:translateY(calc(-100% - 16px));
-  }
-  .skip-link:focus-visible{transform:translateY(0);}
-  main:focus{outline:none;}
-
-  .wrap{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding-left:32px;
-    padding-right:32px;
-  }
-
-  /* ---------- background texture ---------- */
-  .grain-bg{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    background:
-      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(232,163,61,0.08), transparent 60%),
-      radial-gradient(ellipse 900px 600px at 100% 10%, rgba(73,197,182,0.07), transparent 60%),
-      var(--bg);
-  }
-
-  /* ---------- nav ---------- */
-  header{
-    position:sticky;
-    top:0;
-    z-index:100;
-    -webkit-backdrop-filter:blur(10px);
-    backdrop-filter:blur(10px);
-    background:rgba(14,20,32,0.82);
-    border-bottom:1px solid var(--border);
-  }
-  nav{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:18px 32px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .logo{
-    font-family:'JetBrains Mono',monospace;
-    font-size:15px;
-    font-weight:600;
-    letter-spacing:0.02em;
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  .logo .dot{
-    width:8px;height:8px;border-radius:50%;
-    background:var(--amber);
-    box-shadow:0 0 8px var(--amber);
-  }
-  .navlinks{
-    display:flex;
-    gap:36px;
-    align-items:center;
-  }
-  .navlinks a{
-    font-size:13.5px;
-    font-family:'JetBrains Mono',monospace;
-    color:var(--text-muted);
-    letter-spacing:0.03em;
-    transition:color .2s ease;
-  }
-  .navlinks a:hover{color:var(--amber);}
-  .nav-menu-toggle{display:none;}
-  .nav-cta{
-    border:1px solid var(--border);
-    padding:7px 16px;
-    border-radius:6px;
-    font-size:13px;
-    color:var(--text) !important;
-    transition:border-color .2s ease, background .2s ease;
-  }
-  .nav-cta:hover{border-color:var(--amber); background:rgba(232,163,61,0.08);}
-
-  @media (max-width:760px){
-    nav{flex-wrap:wrap;}
-    .navlinks{
-      display:flex;
-      flex-basis:100%;
-      flex-wrap:wrap;
-      gap:12px 20px;
-      padding-top:12px;
-    }
-    .nav-menu-toggle{
-      display:none;
-      align-items:center;
-      justify-content:center;
-      width:40px;
-      height:40px;
-      border:1px solid var(--border);
-      border-radius:6px;
-      background:transparent;
-      color:var(--text);
-      cursor:pointer;
-    }
-    .nav-menu-icon{
-      display:flex;
-      flex-direction:column;
-      gap:5px;
-    }
-    .nav-menu-icon span{
-      width:18px;
-      height:2px;
-      background:currentColor;
-      border-radius:2px;
-    }
-    .menu-enhanced .navlinks{
-      display:none;
-      position:absolute;
-      top:100%;
-      left:20px;
-      right:20px;
-      z-index:101;
-      flex-basis:auto;
-      flex-direction:column;
-      flex-wrap:nowrap;
-      align-items:stretch;
-      gap:0;
-      padding:8px;
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      box-shadow:0 12px 28px rgba(0,0,0,0.35);
-    }
-    .menu-enhanced .navlinks.open{display:flex;}
-    .menu-enhanced .navlinks a{padding:10px 12px;}
-    .menu-enhanced .navlinks .nav-cta{border:0;}
-    .menu-enhanced .nav-menu-toggle{
-      display:inline-flex;
-      font-size:0;
-    }
-    .menu-enhanced .nav-menu-toggle:hover{
-      border-color:var(--amber);
-      color:var(--amber);
-    }
-  }
-
-  /* ---------- hero ---------- */
-  .hero{
-    padding-top:100px;
-    padding-bottom:70px;
-    position:relative;
-  }
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--teal);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:22px;
-  }
-  .eyebrow::before{
-    content:'';
-    width:22px;height:1px;
-    background:var(--teal);
-  }
-  h1{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:clamp(38px,6.4vw,68px);
-    line-height:1.04;
-    font-weight:600;
-    letter-spacing:-0.01em;
-    max-width:920px;
-  }
-  h1 .accent{color:var(--amber);}
-  .hero-sub{
-    margin-top:26px;
-    max-width:600px;
-    font-size:17.5px;
-    color:var(--text-muted);
-    line-height:1.65;
-  }
-  .hero-secondary{
-    margin-top:12px;
-    color:var(--text-dim);
-    font-size:14px;
-  }
-  .hero-actions{
-    margin-top:38px;
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    font-family:'JetBrains Mono',monospace;
-    font-size:13.5px;
-    padding:13px 24px;
-    border-radius:7px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    transition:all .2s ease;
-    border:1px solid transparent;
-  }
-  .btn-primary{
-    background:var(--amber);
-    color:#1a1204;
-    font-weight:600;
-  }
-  .btn-primary:hover{background:#f0b45b; transform:translateY(-1px);}
-  .btn-ghost{
-    border-color:var(--border);
-    color:var(--text);
-  }
-  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
-
-  /* ---------- pipeline signature ---------- */
-  .pipeline{
-    margin-top:74px;
-    padding:30px 26px 22px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-  }
-  .pipeline-label{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-dim);
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    margin-bottom:20px;
-  }
-  .pipeline-track{
-    position:relative;
-    height:70px;
-  }
-  .pipeline-line{
-    position:absolute;
-    top:5.5px;
-    left:8.3333%;right:8.3333%;
-    height:1px;
-    background:var(--border);
-  }
-  .pipeline-progress{
-    position:absolute;
-    top:5px;
-    left:8.3333%;
-    height:2px;
-    width:83.3334%;
-    background:linear-gradient(90deg, var(--amber), var(--teal));
-    transform-origin:left;
-    transform:scaleX(var(--pipeline-progress, 0));
-    opacity:calc(0.8 * (1 - var(--pipeline-reset, 0)));
-  }
-  .pipeline-nodes{
-    position:relative;
-    display:grid;
-    grid-template-columns:repeat(6,1fr);
-    height:100%;
-  }
-  .pnode{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:22px;
-    position:relative;
-    min-width:0;
-  }
-  .pnode .dot{
-    width:11px;height:11px;
-    border-radius:50%;
-    background:var(--bg-alt);
-    border:2px solid var(--text-dim);
-    z-index:2;
-    opacity:calc(1 - var(--pipeline-reset, 0));
-    transition:border-color .3s ease, background .3s ease, box-shadow .3s ease;
-  }
-  .pnode.lit .dot{
-    border-color:var(--amber);
-    background:var(--amber);
-    box-shadow:0 0 12px rgba(232,163,61,0.7);
-  }
-  .pnode span.lbl{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-muted);
-    white-space:nowrap;
-  }
-  .pipeline.is-static .pipeline-progress{transform:scaleX(1);opacity:0.8;}
-  .pipeline.is-static .pnode .dot{opacity:1;}
-  @media (max-width:640px){
-    .pipeline-track{height:auto;padding:8px 0;}
-    .pipeline-line{
-      top:22px;
-      bottom:22px;
-      left:4.5px;
-      right:auto;
-      width:1px;
-      height:auto;
-    }
-    .pipeline-progress{
-      top:22px;
-      bottom:22px;
-      left:4px;
-      width:2px;
-      height:auto;
-      transform:scaleY(var(--pipeline-progress, 0));
-      transform-origin:top;
-      background:linear-gradient(180deg,var(--amber),var(--teal));
-    }
-    .pipeline-nodes{
-      grid-template-columns:1fr;
-      grid-template-rows:repeat(6,28px);
-      gap:8px;
-      height:auto;
-    }
-    .pnode{flex-direction:row;justify-content:flex-start;gap:12px;}
-    .pipeline.is-static .pipeline-progress{transform:scaleY(1);}
-  }
-
-  /* ---------- sections ---------- */
-  section{padding:120px 0;}
-  .section-head{
-    margin-bottom:56px;
-    max-width:640px;
-  }
-  h2{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:clamp(28px,4vw,38px);
-    font-weight:600;
-    letter-spacing:-0.01em;
-    margin-top:14px;
-  }
-  .section-desc{
-    margin-top:16px;
-    color:var(--text-muted);
-    font-size:16px;
-  }
-
-  .divider{
-    border:none;
-    border-top:1px solid var(--border);
-  }
-
-  /* ---------- projects ---------- */
-  .projects{display:flex;flex-direction:column;gap:28px;}
-  .pcard{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:36px;
-    transition:border-color .25s ease;
-  }
-  .pcard:hover{border-color:var(--teal-dim);}
-  .pcard-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:20px;
-    flex-wrap:wrap;
-  }
-  .pcard-title{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:22px;
-    font-weight:600;
-    margin:0;
-  }
-  .pcard-role{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-dim);
-    margin-top:6px;
-  }
-  .pcard-link{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--teal);
-    border:1px solid var(--teal-dim);
-    padding:7px 14px;
-    border-radius:6px;
-    white-space:nowrap;
-    transition:background .2s ease;
-  }
-  .pcard-link:hover{background:rgba(73,197,182,0.1);}
-  .source-private{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-dim);
-    white-space:nowrap;
-  }
-  .pcard-desc{
-    margin-top:18px;
-    color:var(--text-muted);
-    font-size:15.5px;
-    max-width:680px;
-  }
-
-  .mini-flow{
-    margin-top:26px;
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:0;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-  }
-  .mini-flow .stage{
-    color:var(--text);
-    background:var(--surface-2);
-    border:1px solid var(--border);
-    padding:6px 12px;
-    border-radius:5px;
-    white-space:nowrap;
-  }
-  .mini-flow .arrow{
-    color:var(--amber);
-    padding:0 8px;
-  }
-
-  .metrics-row{
-    margin-top:22px;
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-  }
-  .metrics-row li,.tag-row li{list-style:none;}
-  .metric-chip{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--amber);
-    background:rgba(232,163,61,0.08);
-    border:1px solid var(--amber-dim);
-    padding:6px 12px;
-    border-radius:20px;
-  }
-
-  .tag-row{
-    margin-top:20px;
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-  }
-  .more-featured-tags{margin-top:18px;}
-  .tag{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-muted);
-    padding:5px 10px;
-    border:1px solid var(--border);
-    border-radius:4px;
-  }
-
-  /* ---------- experience ---------- */
-  .exp-card{
-    border-left:2px solid var(--amber-dim);
-    padding-left:28px;
-    position:relative;
-  }
-  .exp-card::before{
-    content:'';
-    position:absolute;
-    left:-6px;top:4px;
-    width:10px;height:10px;
-    border-radius:50%;
-    background:var(--amber);
-    box-shadow:0 0 10px rgba(232,163,61,0.6);
-  }
-  .exp-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin:0;}
-  .exp-meta{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--text-dim);
-    margin-top:6px;
-  }
-  .exp-list{
-    margin-top:20px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-  }
-  .exp-list li{
-    list-style:none;
-    color:var(--text-muted);
-    font-size:15px;
-    padding-left:20px;
-    position:relative;
-  }
-  .exp-list li::before{
-    content:'▸';
-    position:absolute;
-    left:0;
-    color:var(--teal);
-  }
-  .exp-list b{color:var(--text);font-weight:600;}
-
-  /* ---------- skills ---------- */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:1px;
-    background:var(--border);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    overflow:hidden;
-  }
-  .skill-cell{
-    background:var(--surface);
-    padding:26px 28px;
-  }
-  .skill-cell.service-now{grid-column:1 / -1;}
-  .skill-cat{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--teal);
-    margin-bottom:14px;
-  }
-  .skill-items{
-    color:var(--text-muted);
-    font-size:14.5px;
-    line-height:1.9;
-  }
-  @media (max-width:640px){
-    .skills-grid{grid-template-columns:1fr;}
-  }
-
-  /* ---------- more projects ---------- */
-  .more-list{
-    display:flex;
-    flex-direction:column;
-    border-top:1px solid var(--border);
-  }
-  .more-row{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    padding:24px 4px;
-    border-bottom:1px solid var(--border);
-    transition:transform .2s ease;
-  }
-  .more-row:hover{transform:translateX(6px);}
-  .more-name{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:17px;
-    font-weight:600;
-  }
-  .more-desc{
-    color:var(--text-muted);
-    font-size:14.5px;
-    max-width:760px;
-    line-height:1.6;
-  }
-  .more-meta{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    flex-wrap:wrap;
-    margin-top:2px;
-  }
-  .more-tag{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-dim);
-    white-space:nowrap;
-  }
-  .more-link{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--teal);
-    white-space:nowrap;
-  }
-  /* ---------- eawa expanded entry ---------- */
-  .more-featured{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:28px 30px;
-    margin-bottom:24px;
-  }
-  .more-featured-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .more-featured-title{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:19px;
-    font-weight:600;
-    margin:0;
-  }
-  .more-featured-meta{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-dim);
-    margin-top:6px;
-  }
-  .status-badge{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    letter-spacing:0.04em;
-    color:var(--amber);
-    border:1px solid var(--amber-dim);
-    background:rgba(232,163,61,0.08);
-    padding:5px 12px;
-    border-radius:20px;
-    white-space:nowrap;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-  }
-  .status-badge::before{
-    content:'';
-    width:6px;height:6px;
-    border-radius:50%;
-    background:var(--amber);
-    box-shadow:0 0 6px var(--amber);
-  }
-  .more-featured-list{
-    margin-top:18px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-  }
-  .more-featured-list li{
-    list-style:none;
-    color:var(--text-muted);
-    font-size:14.5px;
-    padding-left:20px;
-    position:relative;
-    line-height:1.6;
-  }
-  .more-featured-list li::before{
-    content:'▸';
-    position:absolute;
-    left:0;
-    color:var(--teal);
-  }
-
-  /* ---------- footer ---------- */
-  footer{
-    padding:70px 0 50px;
-    border-top:1px solid var(--border);
-  }
-  .footer-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    flex-wrap:wrap;
-    gap:30px;
-  }
-  .footer-cta h2{margin-top:0;}
-  .footer-links{
-    display:flex;
-    gap:26px;
-    flex-wrap:wrap;
-  }
-  .footer-links a{
-    font-family:'JetBrains Mono',monospace;
-    font-size:13.5px;
-    color:var(--text-muted);
-    border-bottom:1px solid transparent;
-    padding-bottom:2px;
-    transition:color .2s ease, border-color .2s ease;
-  }
-  .footer-links a:hover{color:var(--amber); border-color:var(--amber);}
-  .footer-bottom{
-    margin-top:50px;
-    padding-top:24px;
-    border-top:1px solid var(--border);
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:12px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--text-dim);
-  }
-
-  @media (max-width:600px){
-    .wrap{padding-left:20px; padding-right:20px;}
-    nav{padding-left:20px; padding-right:20px;}
-    .hero{padding-top:70px; padding-bottom:50px;}
-    section{padding:64px 0;}
-    .pcard{padding:26px 22px;}
-    .mini-flow{gap:8px 0;}
-    .mini-flow .arrow{padding:0 4px;}
-    .pcard-top{flex-direction:column;align-items:flex-start;}
-  }
-</style>
 </head>
 <body>
-
-<div class="grain-bg"></div>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header>
-  <nav>
-    <div class="logo"><span class="dot"></span>TANMAY&nbsp;KADAM</div>
-    <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
-      <span class="nav-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="logo" href="./" aria-label="Tanmay Kadam, home"><span class="logo-dot" aria-hidden="true"></span>TANMAY KADAM</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
-    <div class="navlinks" id="nav-links">
+    <div class="nav-links" id="nav-links">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
       <a href="#skills">Skills</a>
-      <a href="#more">More</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+      <a href="assets/Tanmay_Kadam_Resume.pdf">Resume</a>
+      <a class="nav-cta" href="#contact">Contact</a>
     </div>
   </nav>
 </header>
 
 <main id="main" tabindex="-1">
+<div class="wrap">
 
-  <!-- HERO -->
-  <section class="hero wrap">
-    <div class="eyebrow">Software Engineer — Binghamton, NY</div>
-    <h1>I build systems that turn <span class="accent">fast, messy data</span> into something people can trust.</h1>
-    <p class="hero-sub">
-      Software Engineer with 2+ years of experience building fast, reliable interfaces and the
-      data systems behind them. MS in Computer Science, SUNY Binghamton (Jan 2024–May 2026).
-      Seeking early-career roles, frontend-first.
-    </p>
-    <p class="hero-secondary">Also open to ServiceNow Developer roles · Certified ServiceNow Application Developer (CAD) · Certified ServiceNow System Administrator (CSA)</p>
-    <div class="hero-actions">
-      <a href="#work" class="btn btn-primary">View Projects →</a>
-      <a href="mailto:tanmay.s.kadam@gmail.com" class="btn btn-ghost">tanmay.s.kadam@gmail.com</a>
-      <span class="status-badge">Available from December 2026</span>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Software Engineer · Binghamton, NY</p>
+      <h1 id="hero-title">I build software that <em>proves it works</em>, from enterprise UIs to AI agents that test their own fixes.</h1>
+      <p class="hero-sub">Software Engineer with 2+ years building enterprise React applications and developer tools at Hexaware. M.S. in Computer Science from Binghamton University (May 2026). I build full-stack systems, data pipelines and LLM agents, and I measure whether they actually work.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">View work →</a>
+        <a class="btn btn-ghost" href="assets/Tanmay_Kadam_Resume.pdf">Download resume</a>
+        <span class="badge">Available now</span>
+      </div>
     </div>
+    <div class="hero-photo">
+      <picture>
+        <source srcset="assets/img/tanmay-kadam.webp" type="image/webp">
+        <img src="assets/img/tanmay-kadam.jpg" alt="Portrait of Tanmay Kadam" width="280" height="280">
+      </picture>
+    </div>
+  </section>
 
-    <div class="pipeline" role="img" aria-label="Data flows from ingest to visualization">
-      <div class="pipeline-label" aria-hidden="true">// what that looks like, end to end</div>
-      <div class="pipeline-track" aria-hidden="true">
-        <div class="pipeline-line"></div>
-        <div class="pipeline-progress"></div>
-        <div class="pipeline-nodes" id="pnodes">
-          <div class="pnode"><div class="dot"></div><span class="lbl">Ingest</span></div>
-          <div class="pnode"><div class="dot"></div><span class="lbl">Stream</span></div>
-          <div class="pnode"><div class="dot"></div><span class="lbl">Process</span></div>
-          <div class="pnode"><div class="dot"></div><span class="lbl">Store</span></div>
-          <div class="pnode"><div class="dot"></div><span class="lbl">Serve</span></div>
-          <div class="pnode"><div class="dot"></div><span class="lbl">Visualize</span></div>
+  <ul class="proof" aria-label="Highlights">
+    <li><strong>2+ yrs</strong> industry, promoted</li>
+    <li><strong>M.S. CS</strong>, May 2026</li>
+    <li><strong>MCP server</strong> published on npm</li>
+  </ul>
+  <div class="certs">
+    <span class="eyebrow" id="certs-label">Certified</span>
+    <ul aria-labelledby="certs-label">
+      <li class="tag">ServiceNow CSA</li>
+      <li class="tag">ServiceNow CAD</li>
+      <li class="tag">Microsoft Azure AZ-900</li>
+    </ul>
+  </div>
+
+  <section id="work" class="section" aria-labelledby="work-title">
+    <p class="eyebrow">Selected work</p>
+    <h2 class="section-title" id="work-title">Systems I built, and how I measured them.</h2>
+
+    <div class="cards">
+
+      <article class="card card--wide">
+        <div class="card-meta"><span>Featured · AI agent · TypeScript</span><span class="card-status">● In active development</span></div>
+        <h3>repo-fixer</h3>
+        <p class="card-desc">An LLM agent that fixes Python bugs from symptom-only issue reports, graded by a tamper-resistant harness in a no-network Docker sandbox.</p>
+        <div class="pipeline" data-sequence role="img" aria-label="Pipeline: issue, agent, patch, sandbox, grade, record">
+          <ol aria-hidden="true">
+            <li data-step><span class="dot"></span>Issue</li>
+            <li data-step><span class="dot"></span>Agent</li>
+            <li data-step><span class="dot"></span>Patch</li>
+            <li data-step><span class="dot"></span>Sandbox</li>
+            <li data-step><span class="dot"></span>Grade</li>
+            <li data-step><span class="dot"></span>Record</li>
+          </ol>
         </div>
+        <ul class="chips" aria-label="Results">
+          <li class="chip">Held-out 3/3 resolved</li>
+          <li class="chip">Dev 7/9 → 8/9 with test feedback</li>
+          <li class="chip">555 passing tests</li>
+        </ul>
+        <div class="card-foot">
+          <span class="stack">TypeScript · Docker · PostgreSQL · Next.js · MCP</span>
+          <a class="card-link" href="repo-fixer/">Read case study →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta"><span>Featured · ServiceNow + LLM · 2026</span></div>
+        <h3>EAWA Assistant</h3>
+        <p class="card-desc">An IT-support classifier for ServiceNow that creates and routes incidents, built after measuring keyword rules against an LLM on a locked test set.</p>
+        <ul class="chips" aria-label="Results">
+          <li class="chip">LLM 30/30 vs rules 13/30</li>
+          <li class="chip">53 tests</li>
+        </ul>
+        <div class="card-foot">
+          <span class="stack">ServiceNow · TypeScript</span>
+          <a class="card-link" href="eawa/">Read case study →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta"><span>Data streaming · Jan – May 2026</span></div>
+        <h3>Real-Time Crypto Streaming Platform</h3>
+        <p class="card-desc">A Kafka pipeline that ingests live Coinbase prices, computes rolling analytics and flags price spikes on a React dashboard.</p>
+        <ul class="chips" aria-label="Results">
+          <li class="chip">3 trading pairs</li>
+          <li class="chip">5 REST endpoints</li>
+          <li class="chip">21 tests</li>
+        </ul>
+        <div class="card-foot">
+          <span class="stack">Node.js · Kafka · MongoDB · React</span>
+          <a class="card-link" href="crypto/">Read case study →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta"><span>Machine learning</span></div>
+        <h3>Churn Intelligence System</h3>
+        <p class="card-desc">An ML pipeline for 7,043 customer records with feature engineering and SHAP explainability.</p>
+        <ul class="chips" aria-label="Results">
+          <li class="chip">0.842 held-out ROC-AUC</li>
+          <li class="chip">50 tests</li>
+        </ul>
+        <div class="card-foot">
+          <span class="stack">Python · scikit-learn · XGBoost · SHAP</span>
+          <a class="card-link" href="churn/">Read case study →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta"><span>Coursework · Data pipeline</span></div>
+        <h3>Social Media Data Pipeline</h3>
+        <p class="card-desc">Processed 10M+ Reddit and 4chan posts and comments with concurrent workers and background queues, enriched with news and toxicity APIs.</p>
+        <ul class="chips" aria-label="Results">
+          <li class="chip">10M+ posts</li>
+        </ul>
+        <div class="card-foot">
+          <span class="stack">Python · PostgreSQL · Faktory · Docker</span>
+        </div>
+      </article>
+
+      <article class="card card--wide">
+        <div class="card-meta"><span>Hexaware · Jun 2021 – Aug 2023</span><span>Private enterprise code</span></div>
+        <h3>RapidX Platform</h3>
+        <p class="card-desc">Three parts of one enterprise developer platform: the portal people search, the builder people design in, and the generators that turn designs into code.</p>
+        <div class="parts">
+          <div class="part"><h4>DEVPORTAL</h4><p>Global Asset Catalog, auto-docs via the GitHub API, 14 API resources in an analytics dashboard, Azure AD sign-in.</p></div>
+          <div class="part"><h4>WEBDESIGNER</h4><p>Low-code page builder with Figma import, a GrapesJS canvas and 9+ drag-and-drop components.</p></div>
+          <div class="part"><h4>CODEGEN</h4><p>Five Yeoman/EJS generators for React and Spring Boot, 11 files per entity via AST transforms.</p></div>
+        </div>
+        <div class="card-foot">
+          <span class="stack">React · Redux Toolkit · Material UI · MSAL · GrapesJS · React Flow · Yeoman · Spring Boot</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience" class="section" aria-labelledby="exp-title">
+    <p class="eyebrow" id="exp-title">Experience</p>
+    <div class="exp">
+      <div class="exp-when">Jun 2021 – Aug 2023<br>Pune, India</div>
+      <div class="exp-body">
+        <h3>Software Engineer, Hexaware Technologies</h3>
+        <p class="exp-note">Promoted from Associate Software Engineer</p>
+        <ul class="list">
+          <li>Built enterprise React applications for RapidX DevPortal with Redux Toolkit, Material UI, MSAL and REST APIs; integrated 14 API resources into an analytics dashboard.</li>
+          <li>Architected the Global Asset Catalog frontend and Redux Toolkit state layer, cutting redundant API calls and re-renders.</li>
+          <li>Automated GitHub REST API documentation setup on product submissions.</li>
+          <li>Developed 9+ reusable drag-and-drop components for RapidX WebDesigner and removed deep prop-drilling for responsive real-time editing.</li>
+          <li>Built five Yeoman/EJS generators for React and Spring Boot (PostgreSQL, MySQL, SQL Server), generating 11 source and test files per entity with AST transforms.</li>
+          <li>Implemented Azure AD (MSAL) authentication and domain-based access control.</li>
+          <li>Wrote tests, reviewed code and fixed defects with engineering and QA in Agile sprints; shipped releases through GitHub Actions and Azure Web Apps.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <hr class="divider">
-
-  <!-- PROJECTS -->
-  <section id="work" class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Selected Work</div>
-      <h2>Four systems, four different layers of the same problem.</h2>
-      <p class="section-desc">
-        Three pieces of one enterprise platform — the portal people search, the builder people
-        design in, and the backend that turns designs into shipped code — plus a personal pipeline
-        processing live market data.
-      </p>
+  <section class="section duo" aria-label="Education and certifications">
+    <div class="box">
+      <p class="eyebrow">Education</p>
+      <h3>M.S. Computer Science</h3>
+      <p class="lead">Binghamton University (SUNY) · May 2026</p>
     </div>
-
-    <div class="projects">
-
-      <!-- RapidX Dev Portal -->
-      <article class="pcard">
-        <div class="pcard-top">
-          <div>
-            <h3 class="pcard-title">RapidX™ Dev Portal</h3>
-            <div class="pcard-role">Hexaware · 2021–2023</div>
-          </div>
-          <span class="source-private" role="note" aria-label="Source code is private">Private / Enterprise</span>
-        </div>
-        <p class="pcard-desc">
-          The internal developer portal — the front door to the platform. Engineers discover
-          existing APIs and tools, publish new ones, and get an auto-generated documentation
-          site wired up the moment they submit.
-        </p>
-        <div class="mini-flow">
-          <span class="stage">Submit Tool</span><span class="arrow">→</span>
-          <span class="stage">Catalog (CMS)</span><span class="arrow">→</span>
-          <span class="stage">Auto-Doc (GitHub API)</span><span class="arrow">→</span>
-          <span class="stage">Discover / Search</span>
-        </div>
-        <ul class="metrics-row">
-          <li class="metric-chip">20+ feature areas</li>
-        </ul>
-        <ul class="tag-row">
-          <li class="tag">React</li><li class="tag">Redux Toolkit</li>
-          <li class="tag">Azure AD (MSAL)</li><li class="tag">GitHub API</li>
-          <li class="tag">Strapi CMS</li>
-        </ul>
-      </article>
-
-      <!-- Web Studio -->
-      <article class="pcard">
-        <div class="pcard-top">
-          <div>
-            <h3 class="pcard-title">RapidX™ Web Studio</h3>
-            <div class="pcard-role">Hexaware · 2021–2023</div>
-          </div>
-          <span class="source-private" role="note" aria-label="Source code is private">Private / Enterprise</span>
-        </div>
-        <p class="pcard-desc">
-          A drag-and-drop, low-code page builder — import a design straight from Figma, assemble
-          it visually on canvas, and reuse components and themes published by other teams.
-        </p>
-        <div class="mini-flow">
-          <span class="stage">Import (Figma API)</span><span class="arrow">→</span>
-          <span class="stage">Drag &amp; Drop Canvas</span><span class="arrow">→</span>
-          <span class="stage">Component/Theme Library</span><span class="arrow">→</span>
-          <span class="stage">Preview</span>
-        </div>
-        <ul class="metrics-row">
-          <li class="metric-chip">Figma-to-canvas import</li>
-          <li class="metric-chip">Shared component marketplace</li>
-        </ul>
-        <ul class="tag-row">
-          <li class="tag">React</li><li class="tag">GrapesJS</li>
-          <li class="tag">React Flow</li><li class="tag">Figma API</li>
-          <li class="tag">Redux</li>
-        </ul>
-      </article>
-
-      <!-- RapidX Platform Backend -->
-      <article class="pcard">
-        <div class="pcard-top">
-          <div>
-            <h3 class="pcard-title">RapidX™ Platform — Codegen &amp; Backend</h3>
-            <div class="pcard-role">Hexaware · 2021–2023</div>
-          </div>
-          <span class="source-private" role="note" aria-label="Source code is private">Private / Enterprise</span>
-        </div>
-        <p class="pcard-desc">
-          RapidX supported multiple application stacks and provided the microservices layer for
-          code generation, CI/CD, and workspace provisioning. My contributions focused on React,
-          Dev Portal, and Web Studio features, plus the Yeoman generators.
-        </p>
-        <div class="mini-flow">
-          <span class="stage">Design In</span><span class="arrow">→</span>
-          <span class="stage">Generate (Codegen Service)</span><span class="arrow">→</span>
-          <span class="stage">Build / Release (CI/CD)</span><span class="arrow">→</span>
-          <span class="stage">Provision (Workspace / K8s)</span>
-        </div>
-        <ul class="metrics-row">
-          <li class="metric-chip">5 Yeoman generators</li>
-          <li class="metric-chip">3 database variants (PostgreSQL, MySQL, SQL Server)</li>
-          <li class="metric-chip">Platform: 6+ services</li>
-        </ul>
-        <ul class="tag-row">
-          <li class="tag">Yeoman</li><li class="tag">React</li>
-          <li class="tag">Spring Boot</li><li class="tag">PostgreSQL</li>
-          <li class="tag">MySQL</li><li class="tag">SQL Server</li>
-        </ul>
-      </article>
-
-      <!-- Crypto -->
-      <article class="pcard">
-        <div class="pcard-top">
-          <div>
-            <h3 class="pcard-title">Real-Time Crypto Streaming &amp; Analytics Platform</h3>
-            <div class="pcard-role">Personal Project · SUNY Binghamton · Jan – May 2026</div>
-          </div>
-          <a class="pcard-link" href="https://github.com/tkadam99/real-time-crypto-price-streaming-analytics-platform" target="_blank" rel="noopener" aria-label="Real-Time Crypto Streaming and Analytics Platform repository (opens in new tab)">View Repo ↗</a>
-        </div>
-        <p class="pcard-desc">
-          An event-driven pipeline that ingests live crypto prices from Coinbase's WebSocket feed,
-          computes rolling moving-average and percent-change analytics through Kafka, and flags
-          price spikes in real time on a React dashboard.
-        </p>
-        <div class="mini-flow">
-          <span class="stage">Coinbase WS</span><span class="arrow">→</span>
-          <span class="stage">Kafka Producer</span><span class="arrow">→</span>
-          <span class="stage">Consumer (Analytics)</span><span class="arrow">→</span>
-          <span class="stage">MongoDB</span><span class="arrow">→</span>
-          <span class="stage">API</span><span class="arrow">→</span>
-          <span class="stage">Dashboard</span>
-        </div>
-        <ul class="metrics-row">
-          <li class="metric-chip">21 automated tests (16 analytics unit tests + 5 API tests)</li>
-          <li class="metric-chip">Kafka-decoupled ingestion</li>
-          <li class="metric-chip">Per-symbol retention cap</li>
-        </ul>
-        <ul class="tag-row">
-          <li class="tag">Node.js</li><li class="tag">KafkaJS</li>
-          <li class="tag">MongoDB</li><li class="tag">Express</li>
-          <li class="tag">React (Vite)</li><li class="tag">Recharts</li>
-          <li class="tag">Jest / Supertest</li>
-        </ul>
-      </article>
-
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Experience</div>
-      <h2>Where I've built this.</h2>
-    </div>
-
-    <div class="exp-card">
-      <h3 class="exp-title">Software Engineer, Hexaware Technologies Pvt. Ltd.</h3>
-      <div class="exp-meta">Pune, India · Jul 2021 – Aug 2023 · RapidX™ Platform</div>
-      <ul class="exp-list">
-        <li><b>Architected</b> the Global Asset Catalog frontend and React/Redux Toolkit state layer, reducing redundant API calls and re-renders to improve content delivery latency.</li>
-        <li><b>Automated</b> GitHub REST API documentation setup on product submissions.</li>
-        <li><b>Built</b> five Yeoman generators: React, base Spring Boot, and Spring Boot variants for PostgreSQL, MySQL, and Microsoft SQL Server.</li>
-        <li><b>Optimized</b> the visual page-builder for responsive real-time editing by eliminating deep prop-drilling.</li>
-        <li><b>Implemented</b> Azure AD (MSAL) authentication and domain-based access control across the platform.</li>
+    <div class="box">
+      <p class="eyebrow">Certifications</p>
+      <ul class="list">
+        <li>ServiceNow Certified System Administrator (CSA)</li>
+        <li>ServiceNow Certified Application Developer (CAD)</li>
+        <li>Microsoft Certified: Azure Fundamentals (AZ-900)</li>
       </ul>
     </div>
   </section>
 
-  <hr class="divider">
-
-  <!-- EDUCATION -->
-  <section id="education" class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Education</div>
-      <h2>Academic background.</h2>
-    </div>
-    <div class="exp-card">
-      <h3 class="exp-title">MS in Computer Science</h3>
-      <div class="exp-meta">SUNY Binghamton · Jan 2024 – May 2026</div>
-    </div>
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <p class="eyebrow" id="skills-title">Skills</p>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python, Java, SQL, HTML, CSS</dd></div>
+      <div><dt>AI and ML</dt><dd>LLM APIs, tool-using agents, MCP, evaluation design, embeddings, pgvector, semantic search, scikit-learn, XGBoost, SHAP, PyTorch, TensorFlow, pandas</dd></div>
+      <div><dt>Frontend</dt><dd>React, Next.js, Redux Toolkit, Material UI, Vite, Recharts, GrapesJS, React Flow</dd></div>
+      <div><dt>Backend</dt><dd>Node.js, Express.js, Spring Boot, REST APIs, WebSockets</dd></div>
+      <div><dt>Data and messaging</dt><dd>PostgreSQL, MongoDB, MySQL, SQL Server, Kafka</dd></div>
+      <div><dt>Cloud and DevOps</dt><dd>Docker, Linux, Azure, GitHub Actions, CI/CD, Git</dd></div>
+      <div><dt>Testing</dt><dd>Vitest, Jest, pytest, Supertest</dd></div>
+      <div><dt>ServiceNow</dt><dd>ITSM, scoped apps, Script Includes, GlideRecord, ACLs, Service Portal, RESTMessageV2, Scripted REST APIs, Flow Designer, Business Rules, Client Scripts</dd></div>
+      <div><dt>AI dev tools</dt><dd>Claude Code, Codex, GitHub Copilot</dd></div>
+    </dl>
   </section>
 
-  <hr class="divider">
-
-  <!-- SKILLS -->
-  <section id="skills" class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Toolbox</div>
-      <h2>What I reach for.</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-cell">
-        <div class="skill-cat">Languages</div>
-        <div class="skill-items">JavaScript, TypeScript, Python, Java, SQL</div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Frontend</div>
-        <div class="skill-items">React, Redux Toolkit, Vite, Recharts, React Flow, GrapesJS, HTML, CSS</div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Backend &amp; APIs</div>
-        <div class="skill-items">Node.js, Express.js, NestJS, Spring Boot, REST APIs, WebSockets, Strapi CMS</div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Databases &amp; Messaging</div>
-        <div class="skill-items">MongoDB, PostgreSQL, MySQL, Microsoft SQL Server, Apache Kafka (KafkaJS)</div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Cloud &amp; DevOps</div>
-        <div class="skill-items">Microsoft Azure, Docker, GitHub Actions, Git, GitHub, CI/CD</div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Testing &amp; Tools</div>
-        <div class="skill-items">Jest, Supertest, Yeoman, Postman, MSAL, Figma API</div>
-      </div>
-      <div class="skill-cell service-now">
-        <div class="skill-cat">ServiceNow</div>
-        <div class="skill-items">Script Includes, GlideRecord, Service Portal, ACLs, Flow Designer, Business Rules, UI Policies, ITSM</div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- MORE PROJECTS -->
-  <section id="more" class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">More Projects</div>
-      <h2>Smaller builds, still shipped.</h2>
-    </div>
-    <div class="more-featured">
-      <div class="more-featured-top">
-        <div>
-          <h3 class="more-featured-title">Enterprise AI Workflow Assistant (EAWA)</h3>
-          <div class="more-featured-meta">ServiceNow · Personal Project · Jul 2026 – Present</div>
-        </div>
-        <span class="status-badge">In Progress</span>
-      </div>
-      <ul class="more-featured-list">
-        <li>Designed and built the ServiceNow data layer from scratch: custom AI Interaction and Intent Configuration tables, plus ACL-based security scoping across the Service Portal, application, and backend layers.</li>
-        <li>Built and tested the IntentEngine, AIOrchestrator, and AIInteractionLogger Script Includes, classifying natural-language input with confidence scoring and mapping it to a next action (e.g., CREATE_INCIDENT, CLARIFY).</li>
-        <li>Architected the system to add LLM-assisted intent extraction as a future layer on top of a deterministic rules engine, keeping direct ServiceNow record changes under controlled, auditable logic.</li>
-      </ul>
-      <ul class="tag-row more-featured-tags">
-        <li class="tag">ServiceNow</li><li class="tag">Script Includes</li>
-        <li class="tag">Scoped Apps</li><li class="tag">ACLs</li>
-        <li class="tag">Service Portal</li>
-      </ul>
-    </div>
-
-    <div class="more-list">
-      <div class="more-row">
-        <span class="more-name">Career Gap Analyzer</span>
-        <span class="more-desc">Rule-based engine that scores resume-to-job fit and surfaces the highest-impact skill gaps by extracting skills with dictionary-driven matching and applying weighted, demand-aware scoring.</span>
-        <div class="more-meta">
-          <span class="more-tag">Python · Streamlit · Pandas</span>
-          <a class="more-link" href="https://github.com/tkadam99/CareerGapAnalyzer" target="_blank" rel="noopener" aria-label="Career Gap Analyzer repository (opens in new tab)">Repo ↗</a>
-        </div>
-      </div>
-      <div class="more-row">
-        <span class="more-name">Currency Converter</span>
-        <span class="more-desc">Vanilla JS fundamentals exercise — live exchange rates, dynamic dropdowns, and flag icons, built to practice core DOM manipulation without a framework.</span>
-        <div class="more-meta">
-          <span class="more-tag">JavaScript · REST API</span>
-          <a class="more-link" href="https://github.com/tkadam99/currency-converter-js" target="_blank" rel="noopener" aria-label="Currency Converter repository (opens in new tab)">Repo ↗</a>
-        </div>
-      </div>
-      <div class="more-row">
-        <span class="more-name">Library Management System</span>
-        <span class="more-desc">CS 544 coursework — a progressive full-stack build: in-memory core logic, then a MongoDB-backed DAO, a REST API, and finally two parallel frontends (vanilla TypeScript and React) against the same backend.</span>
-        <div class="more-meta">
-          <span class="more-tag">TypeScript · Express · MongoDB · React</span>
-          <a class="more-link" href="https://github.com/tkadam99/library-management-system-ts" target="_blank" rel="noopener" aria-label="Library Management System repository (opens in new tab)">Repo ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+</div>
 </main>
 
-<footer id="contact">
-  <div class="wrap">
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
     <div class="footer-top">
-      <div class="footer-cta">
-        <div class="eyebrow">Get in touch</div>
-        <h2>Let's build<br>something reliable.</h2>
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's build something reliable.</h2>
       </div>
-      <div class="footer-links">
-        <a href="mailto:tanmay.s.kadam@gmail.com">Email</a>
-        <a href="https://github.com/tkadam99" target="_blank" rel="noopener" aria-label="GitHub profile (opens in new tab)">GitHub</a>
-        <a href="https://www.linkedin.com/in/tanmaykadam99/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in new tab)">LinkedIn</a>
-      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:tanmay.s.kadam@gmail.com">tanmay.s.kadam@gmail.com</a></li>
+        <li><a href="tel:+16073491110">(607)&nbsp;349&#8209;1110</a></li>
+        <li><a href="https://www.linkedin.com/in/tanmaykadam99/" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/tkadam99" rel="noopener">GitHub ↗</a></li>
+        <li><a href="assets/Tanmay_Kadam_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
     </div>
-    <div class="footer-bottom">
-      <span>Tanmay Kadam — Binghamton, NY</span>
-      <span>Built with HTML, CSS &amp; a little too much Kafka</span>
-    </div>
+    <p class="footer-bottom">Tanmay Kadam · Binghamton, NY</p>
   </div>
 </footer>
 
-<script>
-  const nav = document.querySelector('nav');
-  const menuToggle = document.querySelector('.nav-menu-toggle');
-  const navLinks = document.querySelector('#nav-links');
-
-  function closeMenu(){
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation menu');
-    navLinks.classList.remove('open');
-  }
-
-  menuToggle.addEventListener('click', () => {
-    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-    menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
-    navLinks.classList.toggle('open', !isExpanded);
-  });
-  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => {
-    if(event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true'){
-      closeMenu();
-      menuToggle.focus();
-    }
-  });
-  document.addEventListener('click', event => {
-    if(!nav.contains(event.target)){ closeMenu(); }
-  });
-  nav.classList.add('menu-enhanced');
-
-  const pipeline = document.querySelector('.pipeline');
-  const nodes = pipeline.querySelectorAll('.pnode');
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const cycleDuration = 6000;
-  const travelDuration = 5000;
-  let elapsed = 0;
-  let lastFrameTime = null;
-  let animationFrame = null;
-  let isVisible = false;
-
-  function renderPipeline(){
-    const cycleTime = elapsed % cycleDuration;
-    const progress = Math.min(cycleTime / travelDuration, 1);
-    const reset = Math.max(0, (cycleTime - travelDuration) / (cycleDuration - travelDuration));
-    pipeline.style.setProperty('--pipeline-progress', progress);
-    pipeline.style.setProperty('--pipeline-reset', reset);
-    nodes.forEach((node, index) => {
-      node.classList.toggle('lit', progress >= index / (nodes.length - 1));
-    });
-  }
-
-  function animatePipeline(timestamp){
-    if(lastFrameTime !== null){ elapsed += timestamp - lastFrameTime; }
-    lastFrameTime = timestamp;
-    renderPipeline();
-    animationFrame = requestAnimationFrame(animatePipeline);
-  }
-
-  function syncPipelineAnimation(){
-    const shouldAnimate = !motionPreference.matches && isVisible && !document.hidden;
-    if(shouldAnimate && animationFrame === null){
-      lastFrameTime = null;
-      animationFrame = requestAnimationFrame(animatePipeline);
-    }else if(!shouldAnimate && animationFrame !== null){
-      cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-      lastFrameTime = null;
-    }
-
-    pipeline.classList.toggle('is-static', motionPreference.matches);
-    if(motionPreference.matches){
-      pipeline.style.setProperty('--pipeline-progress', 1);
-      pipeline.style.setProperty('--pipeline-reset', 0);
-      nodes.forEach(node => node.classList.add('lit'));
-    }
-  }
-
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(entries => {
-      isVisible = entries.some(entry => entry.isIntersecting);
-      syncPipelineAnimation();
-    }).observe(pipeline);
-  }else{
-    isVisible = true;
-  }
-  document.addEventListener('visibilitychange', syncPipelineAnimation);
-  motionPreference.addEventListener('change', () => {
-    elapsed = 0;
-    syncPipelineAnimation();
-    if(!motionPreference.matches){ renderPipeline(); }
-  });
-  syncPipelineAnimation();
-</script>
-
+<script src="js/main.js" defer></script>
 </body>
 </html>

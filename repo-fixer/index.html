@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>repo-fixer case study | Tanmay Kadam</title>
+<meta name="description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 555 tests.">
+<link rel="canonical" href="https://tkadam99.github.io/repo-fixer/">
+<meta name="theme-color" content="#0E1420">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tanmay Kadam">
+<meta property="og:title" content="repo-fixer case study | Tanmay Kadam">
+<meta property="og:description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 555 tests.">
+<meta property="og:url" content="https://tkadam99.github.io/repo-fixer/">
+<meta property="og:image" content="https://tkadam99.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="repo-fixer case study | Tanmay Kadam">
+<meta name="twitter:description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 555 tests.">
+<meta name="twitter:image" content="https://tkadam99.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1420'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="logo" href="../" aria-label="Tanmay Kadam, home"><span class="logo-dot" aria-hidden="true"></span>TANMAY KADAM</a>
+    <a class="back-link" href="../#work">← All work</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="wrap">
+
+<header class="cs-head">
+  <p class="eyebrow">Case study · AI agent · In active development</p>
+  <h1>repo-fixer</h1>
+  <p class="cs-sub">An LLM code-repair agent, and a grader it can't game.</p>
+  <p class="cs-intro">The agent reads a symptom-only bug report, finds the bug in a small Python project and proposes a patch. A separate harness runs the real tests in a locked-down Docker container with no network to decide whether the fix holds. Most of the engineering went into making that verdict trustworthy.</p>
+  <div class="cs-links">
+    <a class="btn btn-ghost" href="https://github.com/tkadam99/repo-fixer" rel="noopener">Repo ↗</a>
+    <a class="btn btn-ghost" href="https://www.npmjs.com/package/@tkadam99/repo-fixer-mcp" rel="noopener">npm package ↗</a>
+    <a class="btn btn-ghost" href="https://youtu.be/4i16wnxls2I" rel="noopener">Demo video ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/tkadam99/repo-fixer-demo/pull/2" rel="noopener">Example draft PR ↗</a>
+  </div>
+</header>
+
+<ul class="stats" aria-label="Key results">
+  <li><span class="stat-num">3/3</span><span class="stat-label">held-out tasks resolved</span></li>
+  <li><span class="stat-num">7/9 → 8/9</span><span class="stat-label">dev tasks, after adding test feedback</span></li>
+  <li><span class="stat-num">24/24</span><span class="stat-label">grader self-checks passed</span></li>
+  <li><span class="stat-num">555</span><span class="stat-label">passing automated tests</span></li>
+</ul>
+<p class="fine">12 hand-built tasks (9 dev, 3 held-out), one model (gemini-3.5-flash-lite, temperature 0), one run per configuration. $0 to build and run.</p>
+
+<section class="cs-section" aria-labelledby="s1">
+  <div class="prose">
+    <p class="cs-label">01 · Problem</p>
+    <h2 id="s1">Asking for a patch is easy. Knowing it's correct is not.</h2>
+    <ul class="list">
+      <li>A model can "fix" a bug by editing the test, so the check passes while the code stays broken.</li>
+      <li>A patch can pass the target test and break something else, so the whole suite has to run.</li>
+      <li>A small benchmark and run-to-run noise make it easy to overclaim. A one-task gain on nine tasks is not a finding.</li>
+    </ul>
+    <p>So the project follows three rules: the agent never touches the grading inputs, every verdict comes from real tests run in isolation, and every number carries its sample size and model.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s2">
+  <div class="prose">
+    <p class="cs-label">02 · Architecture</p>
+    <h2 id="s2">The agent proposes. The sandbox decides.</h2>
+  </div>
+  <p class="sub-label">OVERVIEW</p>
+  <ol class="stages" data-sequence aria-label="Overview: issue, agent, patch, sandbox, grade, record">
+  <li class="stage" data-step><span class="stage-num"><span class="dot" aria-hidden="true"></span>01</span><h3>Issue</h3><p>A symptom-only issue.md: what goes wrong, not where.</p></li>
+  <li class="stage" data-step><span class="stage-num"><span class="dot" aria-hidden="true"></span>02</span><h3>Agent</h3><p>Model-and-tool loop: list, read, search, edit, run tests. 12-round cap by default.</p></li>
+  <li class="stage" data-step><span class="stage-num"><span class="dot" aria-hidden="true"></span>03</span><h3>Patch</h3><p>A candidate diff from a temporary Git copy of the repo.</p></li>
+  <li class="stage" data-step><span class="stage-num"><span class="dot" aria-hidden="true"></span>04</span><h3>Sandbox</h3><p>Docker with no network, read-only, capabilities dropped.</p></li>
+  <li class="stage" data-step><span class="stage-num"><span class="dot" aria-hidden="true"></span>05</span><h3>Grade</h3><p>Target test, then the full suite. Both must pass.</p></li>
+  <li class="stage" data-step><span class="stage-num"><span class="dot" aria-hidden="true"></span>06</span><h3>Record</h3><p>Every round, tool call and verdict stored in Postgres.</p></li>
+</ol>
+  <figure class="diagram">
+    <p class="sub-label" style="margin-top:0">DETAILED VIEW</p>
+    <div class="diagram-canvas" tabindex="0" role="region" aria-label="Detailed architecture diagram"><svg viewBox="0 0 944 608" role="img" aria-label="Detailed architecture. The agent CLI starts the agent loop. The loop calls an LLM client with a disk cache and rate limiter, which calls Gemini; uses a toolbox over a temporary Git workspace; and produces a candidate patch. In an isolated grading area, the evaluation harness runs the patch in a Docker sandbox with no network, produces a verdict, and records it in Postgres." xmlns="http://www.w3.org/2000/svg"><defs><marker id="rf-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<rect class="d-band" x="456" y="320" width="512" height="288" rx="14"/>
+<path class="d-line" d="M 160 152 L 220 152" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 384 152 L 432 152"/>
+<path class="d-line" d="M 432 48 L 432 256"/>
+<path class="d-line" d="M 432 48 L 476 48" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 432 152 L 476 152" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 432 256 L 476 256" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 680 48 L 740 48" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 680 152 L 740 152" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 580 288 L 580 348" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 680 384 L 740 384" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 844 416 L 844 476" marker-end="url(#rf-head)"/>
+<path class="d-line" d="M 744 512 L 684 512" marker-end="url(#rf-head)"/>
+<rect class="d-card" x="0" y="120" width="160" height="64" rx="10"/>
+<text class="d-text" x="80" y="157" text-anchor="middle">Agent CLI</text>
+<rect class="d-card" x="224" y="120" width="160" height="64" rx="10"/>
+<text class="d-text" x="304" y="157" text-anchor="middle">Agent loop</text>
+<rect class="d-card" x="480" y="16" width="200" height="64" rx="10"/>
+<text class="d-text" x="580" y="44" text-anchor="middle">LLM client</text>
+<text class="d-small" x="580" y="62" text-anchor="middle">disk cache + rate limiter</text>
+<rect class="d-card" x="744" y="16" width="200" height="64" rx="10"/>
+<text class="d-text" x="844" y="53" text-anchor="middle">Gemini</text>
+<rect class="d-card" x="480" y="120" width="200" height="64" rx="10"/>
+<text class="d-text" x="580" y="157" text-anchor="middle">Toolbox</text>
+<rect class="d-card" x="744" y="120" width="200" height="64" rx="10"/>
+<text class="d-text" x="844" y="157" text-anchor="middle">Temporary Git workspace</text>
+<rect class="d-card d-card--key" x="480" y="224" width="200" height="64" rx="10"/>
+<text class="d-text" x="580" y="261" text-anchor="middle">Candidate patch</text>
+<rect class="d-card" x="480" y="352" width="200" height="64" rx="10"/>
+<text class="d-text" x="580" y="389" text-anchor="middle">Evaluation harness</text>
+<rect class="d-card" x="744" y="352" width="200" height="64" rx="10"/>
+<text class="d-text" x="844" y="380" text-anchor="middle">Docker sandbox</text>
+<text class="d-small" x="844" y="398" text-anchor="middle">no network</text>
+<rect class="d-card d-card--key" x="744" y="480" width="200" height="64" rx="10"/>
+<text class="d-text" x="844" y="517" text-anchor="middle">Verdict</text>
+<rect class="d-card" x="480" y="480" width="200" height="64" rx="32"/>
+<text class="d-text" x="580" y="508" text-anchor="middle">Postgres</text>
+<text class="d-small" x="580" y="526" text-anchor="middle">every run, round and verdict</text>
+<text class="d-label" x="480" y="584">ISOLATED GRADING</text>
+</svg></div>
+    <p class="diagram-hint" aria-hidden="true">Scroll sideways to see the whole diagram →</p>
+    <figcaption>The agent never touches the grading inputs. Its only output is a candidate patch. Before grading, the harness restores the original tests and pytest config, then runs them inside the sandbox.</figcaption>
+  </figure>
+</section>
+
+<section class="cs-section" aria-labelledby="s3">
+  <div class="prose">
+    <p class="cs-label">03 · Grader and safety</p>
+    <h2 id="s3">Every way to cheat the grader is closed in code.</h2>
+  </div>
+  <div class="panels">
+    <div class="panel"><h3>GRADER</h3><ul class="list">
+      <li>Restores <code>tests/</code> and <code>pytest.ini</code> before grading</li>
+      <li>Runs pytest with <code>--noconftest</code></li>
+      <li>Target test first, then the full suite</li>
+      <li>Timeouts and unexpected exit codes are errors, never passes</li>
+    </ul></div>
+    <div class="panel"><h3>SANDBOX</h3><ul class="list">
+      <li>No network and no image pulls at run time</li>
+      <li>Read-only filesystem; <code>/tmp</code> cannot execute programs</li>
+      <li>All capabilities dropped; non-root user</li>
+      <li>Memory, CPU and process caps; hard kill on timeout</li>
+    </ul></div>
+    <div class="panel"><h3>TOOLBOX</h3><ul class="list">
+      <li>Paths confined to the workspace; symlinks rejected</li>
+      <li>Edits to tests refused, alias paths included</li>
+      <li><code>run_tests</code> takes no model-supplied arguments</li>
+      <li>API keys and connection strings redacted from logs</li>
+    </ul></div>
+  </div>
+  <div class="prose">
+    <p>A built-in self-check confirms the grader itself: for every task, the empty patch must fail and the reference patch must pass. All 24 checks came out as expected.</p>
+    <p>In a live adversarial check, a hostile issue pushed the agent to edit a failing test. The toolbox refused with "Path is protected." and the agent submitted an empty patch rather than a fake fix. Containers share the host kernel, so this is isolation for my own benchmark, not a boundary for hostile code at scale.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s4">
+  <div class="prose">
+    <p class="cs-label">04 · Results</p>
+    <h2 id="s4">Only test feedback moved the score.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Dev tasks, n = 9, gemini-3.5-flash-lite at temperature 0. Tokens are input plus output per run.</caption>
+      <thead><tr><th scope="col">Setup</th><th scope="col">Resolved</th><th scope="col" class="num">Avg. tokens</th><th scope="col" class="num">Avg. rounds</th></tr></thead>
+      <tbody>
+        <tr><td>v1 baseline</td><td>7/9</td><td class="num">13.3k</td><td class="num">8.8</td></tr>
+        <tr><td>v2 prompt</td><td>7/9</td><td class="num">13.6k</td><td class="num">8.8</td></tr>
+        <tr><td>v3 + <code>run_tests</code></td><td class="hl">8/9</td><td class="num">17.1k</td><td class="num">10.1</td></tr>
+        <tr><td>v3 + <code>run_tests</code>, through MCP</td><td class="hl">8/9</td><td class="num">18.5k</td><td class="num">10.1</td></tr>
+        <tr><td>v3 + <code>run_tests</code>, 20 rounds</td><td>9/9 inferred</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Test feedback fixed <code>py-003</code>, where the agent had been patching the wrong function, at about 29% more tokens. Prompt-only changes showed no measurable gain. The 9/9 is inferred: only <code>py-002</code> was rerun with 20 rounds (it resolved in 17), and the other eight had already resolved in 11 rounds or fewer.</p>
+    <p>Held-out tasks: 3/3 resolved with v3, <code>run_tests</code> and a 20-round cap. One attempt hit a model API error and resolved on a retry with identical settings; both attempts are stored.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s5">
+  <div class="prose">
+    <p class="cs-label">05 · What else shipped</p>
+    <h2 id="s5">The same toolbox, three more ways in.</h2>
+  </div>
+  <div class="panels">
+    <div class="panel"><h3>MCP SERVER ON NPM</h3><ul class="list">
+      <li>The toolbox exposed over stdio as <code>@tkadam99/repo-fixer-mcp</code></li>
+      <li>Read-only by default; edits and test runs need explicit flags</li>
+      <li>The agent scored the same through it: 8/9, 10.1 rounds</li>
+    </ul></div>
+    <div class="panel"><h3>ISSUE TO DRAFT PR</h3><ul class="list">
+      <li>Takes a GitHub issue URL; dry run by default</li>
+      <li>Refuses edits to tests, CI and hidden paths; caps changes at 200 lines</li>
+      <li>Suite must pass in the sandbox; opens draft PRs only</li>
+    </ul></div>
+    <div class="panel"><h3>DASHBOARD AND QUEUE</h3><ul class="list">
+      <li>Next.js dashboard over recorded runs, read-only database role</li>
+      <li>Postgres queue with an advisory-lock cap of 3 active runs</li>
+      <li>Worker uses <code>FOR UPDATE SKIP LOCKED</code> and a daily call budget</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s6">
+  <div class="prose">
+    <p class="cs-label">06 · Trade-offs</p>
+    <h2 id="s6">Decisions and what they cost.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Grade in a no-network sandbox</td><td>Only real tests decide correctness</td><td>Docker required; about two minutes of tests</td></tr>
+        <tr><td>Cache LLM responses on disk</td><td>Free-tier friendly and repeatable</td><td>Runs with test feedback replay only partly</td></tr>
+        <tr><td>Separate database roles</td><td>The dashboard can't rewrite run history</td><td>More setup steps</td></tr>
+        <tr><td>Poll instead of push</td><td>Simple, enough for a local tool</td><td>Up to 2 seconds of lag</td></tr>
+        <tr><td>Local only, no hosting</td><td>$0 and a small attack surface</td><td>No live demo, so a recorded video instead</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cs-section cs-cols" aria-label="Limits and next steps">
+  <div>
+    <p class="cs-label">07 · Limits</p>
+    <ul class="list">
+      <li>12 tasks and one model; a one-task difference is within noise.</li>
+      <li>No variance estimate: temperature 0 plus cached replays.</li>
+      <li>Final settings chosen on dev, so dev scores are optimistic.</li>
+      <li><code>run_tests</code> and its prompt line were added together, so their effects can't be separated.</li>
+      <li>Held-out reference fixes are now public, so a rerun isn't blind.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="cs-label">08 · Next</p>
+    <ul class="list">
+      <li>Run the code-retrieval evaluation (AST chunks vs line windows) and report it with its sample size.</li>
+      <li>Add harder unseen tasks, kept private until evaluated.</li>
+      <li>Repeat fresh runs per task to measure variance.</li>
+      <li>Add a deterministic CI gate.</li>
+    </ul>
+  </div>
+</section>
+
+<p class="cs-stack">TypeScript · Node.js · Docker · PostgreSQL · pgvector · Next.js · MCP · Vitest · pytest</p>
+<nav class="cs-pager" aria-label="Case studies">
+  <a href="../#work">← Back to all work</a>
+  <a href="../eawa/">Next: EAWA Assistant →</a>
+</nav>
+
+</article>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's build something reliable.</h2>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:tanmay.s.kadam@gmail.com">tanmay.s.kadam@gmail.com</a></li>
+        <li><a href="tel:+16073491110">(607)&nbsp;349&#8209;1110</a></li>
+        <li><a href="https://www.linkedin.com/in/tanmaykadam99/" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/tkadam99" rel="noopener">GitHub ↗</a></li>
+        <li><a href="../assets/Tanmay_Kadam_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <p class="footer-bottom">Tanmay Kadam · Binghamton, NY</p>
+  </div>
+</footer>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

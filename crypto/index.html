@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Crypto Streaming Platform case study | Tanmay Kadam</title>
+<meta name="description" content="An event-driven pipeline that streams live Coinbase prices through Kafka into MongoDB and a React dashboard, with baseline-checked alerts for price spikes.">
+<link rel="canonical" href="https://tkadam99.github.io/crypto/">
+<meta name="theme-color" content="#0E1420">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tanmay Kadam">
+<meta property="og:title" content="Real-Time Crypto Streaming Platform case study | Tanmay Kadam">
+<meta property="og:description" content="An event-driven pipeline that streams live Coinbase prices through Kafka into MongoDB and a React dashboard, with baseline-checked alerts for price spikes.">
+<meta property="og:url" content="https://tkadam99.github.io/crypto/">
+<meta property="og:image" content="https://tkadam99.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Real-Time Crypto Streaming Platform case study | Tanmay Kadam">
+<meta name="twitter:description" content="An event-driven pipeline that streams live Coinbase prices through Kafka into MongoDB and a React dashboard, with baseline-checked alerts for price spikes.">
+<meta name="twitter:image" content="https://tkadam99.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1420'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="logo" href="../" aria-label="Tanmay Kadam, home"><span class="logo-dot" aria-hidden="true"></span>TANMAY KADAM</a>
+    <a class="back-link" href="../#work">← All work</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<article class="wrap">
+
+<header class="cs-head">
+  <p class="eyebrow">Case study · Data streaming · Jan – May 2026</p>
+  <h1>Real-Time Crypto Streaming Platform</h1>
+  <p class="cs-sub">Live Coinbase prices through Kafka into a React dashboard, with alerts for price spikes.</p>
+  <p class="cs-intro">An event-driven pipeline that ingests live prices for BTC, ETH and SOL from Coinbase's WebSocket feed, computes rolling analytics in Kafka consumers, stores them in MongoDB, and serves them to a dashboard that flags sudden moves.</p>
+  <div class="cs-links">
+    <a class="btn btn-ghost" href="https://github.com/tkadam99/real-time-crypto-price-streaming-analytics-platform" rel="noopener">Repo ↗</a>
+  </div>
+</header>
+
+<ul class="stats" aria-label="Key facts">
+  <li><span class="stat-num">3</span><span class="stat-label">live trading pairs (BTC, ETH, SOL)</span></li>
+  <li><span class="stat-num">5</span><span class="stat-label">REST data endpoints, plus a health check</span></li>
+  <li><span class="stat-num">2</span><span class="stat-label">independent Kafka consumer groups</span></li>
+  <li><span class="stat-num">21</span><span class="stat-label">automated tests (16 analytics, 5 API)</span></li>
+</ul>
+<p class="fine">Runs locally with Docker Compose and a single Kafka broker. Personal project.</p>
+
+<section class="cs-section" aria-labelledby="s1">
+  <div class="prose">
+    <p class="cs-label">01 · Problem</p>
+    <h2 id="s1">Prices never stop. The system has to keep up without falling over.</h2>
+    <ul class="list">
+      <li>Ingestion must keep running even when processing is slow or restarting.</li>
+      <li>Analytics must be cheap per event, not a full scan of history.</li>
+      <li>The database must not grow without bound.</li>
+      <li>Alerts must fire on real moves without flooding the dashboard.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s2">
+  <div class="prose">
+    <p class="cs-label">02 · Architecture</p>
+    <h2 id="s2">Kafka in the middle, so each part can fail alone.</h2>
+  </div>
+  <p class="sub-label">OVERVIEW</p>
+  <ol class="stages stages--static" aria-label="Overview: ingest, publish, process, store, serve, visualize">
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>01</span><h3>Ingest</h3><p>The producer holds a WebSocket to Coinbase and reconnects after a drop.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>02</span><h3>Publish</h3><p>Each ticker becomes an event on the crypto-prices topic.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>03</span><h3>Process</h3><p>The analytics consumer computes moving averages, percent change and alerts.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>04</span><h3>Store</h3><p>Raw events, metrics and alerts go to MongoDB, capped per symbol.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>05</span><h3>Serve</h3><p>An Express API reads the collections and validates limits and symbols.</p></li>
+  <li class="stage"><span class="stage-num"><span class="dot" aria-hidden="true"></span>06</span><h3>Visualize</h3><p>A React dashboard shows prices, a trend chart and recent alerts.</p></li>
+</ol>
+  <figure class="diagram">
+    <p class="sub-label" style="margin-top:0">DETAILED VIEW</p>
+    <div class="diagram-canvas" tabindex="0" role="region" aria-label="Detailed architecture diagram"><svg viewBox="0 0 944 512" role="img" aria-label="Detailed architecture. A producer reads the Coinbase WebSocket feed and publishes to the Kafka topic crypto-prices. Two independent consumer groups read the topic: an analytics consumer that computes moving averages and alerts and writes price_events, metrics and alerts to MongoDB, and a current-price consumer that keeps the latest price per symbol in current_prices. An Express REST API reads both and serves a React dashboard." xmlns="http://www.w3.org/2000/svg"><defs><marker id="cr-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<path class="d-line" d="M 160 48 L 220 48" marker-end="url(#cr-head)"/>
+<path class="d-line" d="M 384 48 L 444 48" marker-end="url(#cr-head)"/>
+<path class="d-line" d="M 548 80 L 548 128"/>
+<path class="d-line" d="M 320 128 L 776 128"/>
+<path class="d-line" d="M 320 128 L 320 172" marker-end="url(#cr-head)"/>
+<path class="d-line" d="M 776 128 L 776 172" marker-end="url(#cr-head)"/>
+<path class="d-line" d="M 320 240 L 320 300" marker-end="url(#cr-head)"/>
+<path class="d-line" d="M 776 240 L 776 300" marker-end="url(#cr-head)"/>
+<path class="d-line" d="M 320 368 L 320 400"/>
+<path class="d-line" d="M 776 368 L 776 400"/>
+<path class="d-line" d="M 320 400 L 776 400"/>
+<path class="d-line" d="M 548 400 L 548 428" marker-end="url(#cr-head)"/>
+<path class="d-line" d="M 648 464 L 708 464" marker-end="url(#cr-head)"/>
+<rect class="d-card" x="0" y="16" width="160" height="64" rx="10"/>
+<text class="d-text" x="80" y="44" text-anchor="middle">Coinbase</text>
+<text class="d-small" x="80" y="62" text-anchor="middle">WebSocket feed</text>
+<rect class="d-card" x="224" y="16" width="160" height="64" rx="10"/>
+<text class="d-text" x="304" y="53" text-anchor="middle">Producer</text>
+<rect class="d-card d-card--key" x="448" y="16" width="200" height="64" rx="10"/>
+<text class="d-text" x="548" y="44" text-anchor="middle">Kafka</text>
+<text class="d-small" x="548" y="62" text-anchor="middle">topic: crypto-prices</text>
+<rect class="d-card" x="220" y="176" width="200" height="64" rx="10"/>
+<text class="d-text" x="320" y="204" text-anchor="middle">Analytics consumer</text>
+<text class="d-small" x="320" y="222" text-anchor="middle">moving average, alerts</text>
+<rect class="d-card" x="676" y="176" width="200" height="64" rx="10"/>
+<text class="d-text" x="776" y="204" text-anchor="middle">Current-price consumer</text>
+<text class="d-small" x="776" y="222" text-anchor="middle">latest price per symbol</text>
+<rect class="d-card" x="220" y="304" width="200" height="64" rx="32"/>
+<text class="d-text" x="320" y="332" text-anchor="middle">MongoDB</text>
+<text class="d-small" x="320" y="350" text-anchor="middle">price_events · metrics · alerts</text>
+<rect class="d-card" x="676" y="304" width="200" height="64" rx="32"/>
+<text class="d-text" x="776" y="332" text-anchor="middle">MongoDB</text>
+<text class="d-small" x="776" y="350" text-anchor="middle">current_prices</text>
+<rect class="d-card" x="448" y="432" width="200" height="64" rx="10"/>
+<text class="d-text" x="548" y="469" text-anchor="middle">Express REST API</text>
+<rect class="d-card d-card--key" x="712" y="432" width="200" height="64" rx="10"/>
+<text class="d-text" x="812" y="460" text-anchor="middle">React dashboard</text>
+<text class="d-small" x="812" y="478" text-anchor="middle">Recharts</text>
+</svg></div>
+    <p class="diagram-hint" aria-hidden="true">Scroll sideways to see the whole diagram →</p>
+    <figcaption>Two consumer groups read the same topic independently. The current-price consumer keeps one document per symbol for the dashboard's price cards, so it never waits on the heavier analytics work.</figcaption>
+  </figure>
+</section>
+
+<section class="cs-section" aria-labelledby="s3">
+  <div class="prose">
+    <p class="cs-label">03 · Analytics and alerts</p>
+    <h2 id="s3">An alert means a real move, measured against a real baseline.</h2>
+    <ul class="list">
+      <li><strong>Moving average:</strong> the last 5 stored events per symbol. It counts events, not seconds.</li>
+      <li><strong>Baseline:</strong> the latest event at or before 60 seconds earlier, and no more than 10 seconds older than that. With no valid baseline, the ticker is skipped instead of guessed.</li>
+      <li><strong>Threshold:</strong> an alert fires when the absolute change reaches 0.5% (configurable), up or down.</li>
+      <li><strong>Cooldown:</strong> 5 minutes per symbol, restored from saved alerts after a restart, so a restart doesn't re-fire old alerts.</li>
+      <li><strong>Retention:</strong> raw events are capped at 10,000 per symbol, pruned after each update.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s4">
+  <div class="prose">
+    <p class="cs-label">04 · API</p>
+    <h2 id="s4">Small, validated, read-only.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Limits must be digits from 1 to 10,000; unsupported symbols and malformed limits return HTTP 400.</caption>
+      <thead><tr><th scope="col">Endpoint</th><th scope="col">Returns</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/prices/current</code></td><td>Latest price per symbol</td><td>current_prices</td></tr>
+        <tr><td><code>GET /api/prices/latest</code></td><td>Latest computed metrics</td><td>metrics</td></tr>
+        <tr><td><code>GET /api/prices/history/:symbol</code></td><td>Recent raw events, newest first</td><td>price_events</td></tr>
+        <tr><td><code>GET /api/metrics</code></td><td>Moving average and percent change</td><td>metrics</td></tr>
+        <tr><td><code>GET /api/alerts</code></td><td>Newest alerts first</td><td>alerts</td></tr>
+        <tr><td><code>GET /api/health</code></td><td>MongoDB status; HTTP 503 when down</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Tests: Jest unit tests cover the moving average, percent change, alert threshold and alert objects; Jest with Supertest covers five API routes. Postman was used for manual checks.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="s5">
+  <div class="prose">
+    <p class="cs-label">05 · Trade-offs</p>
+    <h2 id="s5">Decisions and what they cost.</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Kafka between ingestion and processing</td><td>Either side can restart without losing the other</td><td>More infrastructure to run</td></tr>
+        <tr><td>Separate current-price consumer</td><td>Price cards stay fast and simple</td><td>Consumers don't share live tracker state</td></tr>
+        <tr><td>Rolling, event-count window</td><td>Cheap per event, no full scans</td><td>The time it covers shifts with tick frequency</td></tr>
+        <tr><td>Hard cap on raw events</td><td>The database can't grow without bound</td><td>Old history is deleted; the cap isn't exact under concurrent writers</td></tr>
+        <tr><td>REST, not push, in version 1</td><td>Simpler to build and test</td><td>The dashboard updates only when it fetches</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cs-section cs-cols" aria-label="Limits and next steps">
+  <div>
+    <p class="cs-label">06 · Limits</p>
+    <ul class="list">
+      <li>The dashboard is fetch-based, so it doesn't update continuously.</li>
+      <li>The chart's moving average (up to 50 points, fed 10) differs from the backend's 5-event average.</li>
+      <li>One Kafka broker in local Compose: not highly available.</li>
+      <li>No authentication: a demo API, not an access boundary.</li>
+      <li>Basic error recovery, with no retry or dead-letter queue.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="cs-label">07 · Next</p>
+    <ul class="list">
+      <li>Push live updates to the browser over WebSockets.</li>
+      <li>Multi-coin comparison charts.</li>
+    </ul>
+  </div>
+</section>
+
+<p class="cs-stack">Node.js · KafkaJS · MongoDB · Express · React (Vite) · Recharts · Docker Compose · Jest · Supertest</p>
+<nav class="cs-pager" aria-label="Case studies">
+  <a href="../eawa/">← Previous: EAWA Assistant</a>
+  <a href="../churn/">Next: Churn Intelligence System →</a>
+</nav>
+
+</article>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's build something reliable.</h2>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:tanmay.s.kadam@gmail.com">tanmay.s.kadam@gmail.com</a></li>
+        <li><a href="tel:+16073491110">(607)&nbsp;349&#8209;1110</a></li>
+        <li><a href="https://www.linkedin.com/in/tanmaykadam99/" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/tkadam99" rel="noopener">GitHub ↗</a></li>
+        <li><a href="../assets/Tanmay_Kadam_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <p class="footer-bottom">Tanmay Kadam · Binghamton, NY</p>
+  </div>
+</footer>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>
