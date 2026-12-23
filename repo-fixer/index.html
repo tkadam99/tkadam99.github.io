@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>repo-fixer case study | Tanmay Kadam</title>
-<meta name="description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 555 tests.">
+<meta name="description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 655 tests.">
 <link rel="canonical" href="https://tkadam99.github.io/repo-fixer/">
 <meta name="theme-color" content="#0E1420">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tanmay Kadam">
 <meta property="og:title" content="repo-fixer case study | Tanmay Kadam">
-<meta property="og:description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 555 tests.">
+<meta property="og:description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 655 tests.">
 <meta property="og:url" content="https://tkadam99.github.io/repo-fixer/">
 <meta property="og:image" content="https://tkadam99.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="repo-fixer case study | Tanmay Kadam">
-<meta name="twitter:description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 555 tests.">
+<meta name="twitter:description" content="repo-fixer is an LLM agent that fixes Python bugs from symptom-only issues, graded by a tamper-resistant harness in a no-network Docker sandbox. Held-out 3/3, 655 tests.">
 <meta name="twitter:image" content="https://tkadam99.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1420'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23E8A33D'/%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,7 +55,7 @@
   <li><span class="stat-num">3/3</span><span class="stat-label">held-out tasks resolved</span></li>
   <li><span class="stat-num">7/9 → 8/9</span><span class="stat-label">dev tasks, after adding test feedback</span></li>
   <li><span class="stat-num">24/24</span><span class="stat-label">grader self-checks passed</span></li>
-  <li><span class="stat-num">555</span><span class="stat-label">passing automated tests</span></li>
+  <li><span class="stat-num">655</span><span class="stat-label">passing automated tests</span></li>
 </ul>
 <p class="fine">12 hand-built tasks (9 dev, 3 held-out), one model (gemini-3.5-flash-lite, temperature 0), one run per configuration. $0 to build and run.</p>
 
@@ -213,9 +213,47 @@
   </div>
 </section>
 
+<section class="cs-section" aria-labelledby="s-retrieval">
+  <div class="prose">
+    <p class="cs-label">06 · Code retrieval</p>
+    <h2 id="s-retrieval">I gave the agent a code-search tool. It almost never used it.</h2>
+    <p>I tested the search on its own first. I indexed the 12 benchmark repos plus 3 unrelated distractor repos, then checked whether the code the real fix touches appears in the top 5 results.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Offline search, all repos, source files only, top 5, n = 12 queries.</caption>
+      <thead><tr><th scope="col">Chunker + ranker</th><th scope="col" class="num">Hit</th><th scope="col" class="num">Mean characters</th></tr></thead>
+      <tbody>
+        <tr><td>Naive + embedding</td><td class="hl">9/12</td><td class="num">3,690.7</td></tr>
+        <tr><td>AST + embedding</td><td class="hl">8/12</td><td class="num">1,128.8</td></tr>
+        <tr><td>Naive + BM25</td><td>4/12</td><td class="num">4,879.2</td></tr>
+        <tr><td>AST + BM25</td><td>4/12</td><td class="num">3,568.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Embeddings found the right code in 8 or 9 of 12 tasks and BM25 keyword search in 4 of 12. AST chunks landed within one task of naive fixed-size windows and returned about 30% as much text.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Dev tasks, n = 9, one run per task, gemini-3.5-flash-lite, <code>run_tests</code>, 12-round cap.</caption>
+      <thead><tr><th scope="col">Setup</th><th scope="col">Resolved</th><th scope="col" class="num">Avg. rounds</th><th scope="col" class="num">Avg. tokens</th><th scope="col">Runs that called <code>retrieve_code</code></th></tr></thead>
+      <tbody>
+        <tr><td>No retrieval (v3)</td><td>8/9</td><td class="num">10.1</td><td class="num">17,072</td><td>n/a</td></tr>
+        <tr><td>Tool available (v3)</td><td>8/9</td><td class="num">9.4</td><td class="num">17,144</td><td>1 of 9 (a replayed run)</td></tr>
+        <tr><td>Retrieval-first prompt (v4)</td><td class="hl">9/9</td><td class="num">9.1</td><td class="num">16,532</td><td>9 of 9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>9/9 against 8/9 is a one-task difference inside run-to-run noise. The extra task was <code>py-002</code>, which had hit the round cap in the other arm. The decision rule was set before the experiment, so the final setup stays without retrieval and the held-out tasks were not used for it.</p>
+    <p>Limits: 12 queries, one embedding model, an untuned BM25 implementation, one run per setup.</p>
+  </div>
+</section>
+
 <section class="cs-section" aria-labelledby="s6">
   <div class="prose">
-    <p class="cs-label">06 · Trade-offs</p>
+    <p class="cs-label">07 · Trade-offs</p>
     <h2 id="s6">Decisions and what they cost.</h2>
   </div>
   <div class="table-wrap">
@@ -226,6 +264,7 @@
         <tr><td>Cache LLM responses on disk</td><td>Free-tier friendly and repeatable</td><td>Runs with test feedback replay only partly</td></tr>
         <tr><td>Separate database roles</td><td>The dashboard can't rewrite run history</td><td>More setup steps</td></tr>
         <tr><td>Poll instead of push</td><td>Simple, enough for a local tool</td><td>Up to 2 seconds of lag</td></tr>
+        <tr><td>Keep retrieval off in the final setup</td><td>The agent barely used the tool unprompted, and the one-task gain with a search-first prompt is within noise</td><td>No code search for large repos</td></tr>
         <tr><td>Local only, no hosting</td><td>$0 and a small attack surface</td><td>No live demo, so a recorded video instead</td></tr>
       </tbody>
     </table>
@@ -234,19 +273,19 @@
 
 <section class="cs-section cs-cols" aria-label="Limits and next steps">
   <div>
-    <p class="cs-label">07 · Limits</p>
+    <p class="cs-label">08 · Limits</p>
     <ul class="list">
       <li>12 tasks and one model; a one-task difference is within noise.</li>
       <li>No variance estimate: temperature 0 plus cached replays.</li>
       <li>Final settings chosen on dev, so dev scores are optimistic.</li>
       <li><code>run_tests</code> and its prompt line were added together, so their effects can't be separated.</li>
       <li>Held-out reference fixes are now public, so a rerun isn't blind.</li>
+      <li>Retrieval was tested on 12 queries with one embedding model and an untuned BM25 baseline, one run per setup.</li>
     </ul>
   </div>
   <div>
-    <p class="cs-label">08 · Next</p>
+    <p class="cs-label">09 · Next</p>
     <ul class="list">
-      <li>Run the code-retrieval evaluation (AST chunks vs line windows) and report it with its sample size.</li>
       <li>Add harder unseen tasks, kept private until evaluated.</li>
       <li>Repeat fresh runs per task to measure variance.</li>
       <li>Add a deterministic CI gate.</li>
