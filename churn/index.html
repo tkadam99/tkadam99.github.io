@@ -52,9 +52,9 @@
   <li><span class="stat-num">0.842</span><span class="stat-label">held-out ROC-AUC (95% interval 0.819–0.862)</span></li>
   <li><span class="stat-num">282/374</span><span class="stat-label">test-set churners caught at the 0.30 cutoff</span></li>
   <li><span class="stat-num">5</span><span class="stat-label">models compared under the same cross-validation</span></li>
-  <li><span class="stat-num">50</span><span class="stat-label">passing pytest tests</span></li>
+  <li><span class="stat-num">80</span><span class="stat-label">passing pytest tests</span></li>
 </ul>
-<p class="fine">Public IBM Telco Customer Churn dataset (7,043 customers, 26.5% churned). Stratified 80/20 split; the 1,409-customer test set was used once, after the model and cutoff were frozen.</p>
+<p class="fine">Public IBM Telco Customer Churn dataset (7,043 customers, 26.5% churned). Stratified 80/20 split; the 1,409-customer test set was used once, after the model and cutoff were frozen. A GitHub Actions check runs lint and the 80 tests on each pull request, retrains the pipeline on seeded fake customer data, and fails the pull request if ROC-AUC falls more than 0.01 below a saved baseline. It is a regression check on the code, not a measurement of the real model.</p>
 
 <section class="cs-section" aria-labelledby="s1">
   <div class="prose">
@@ -165,6 +165,7 @@
       <li>One-hot encoding ran before the split, which is looser than fitting every step inside each fold.</li>
       <li>Overlapping inputs mean individual coefficients aren't isolated effects.</li>
       <li>Gender is a model input.</li>
+      <li>The CI baseline (ROC-AUC 0.736) comes from fake data, so it guards against code regressions and says nothing about the 0.842 result. It is one run, and the baseline is refreshed by hand.</li>
     </ul>
   </div>
   <div>
@@ -172,11 +173,12 @@
     <ul class="list">
       <li>Drop gender as an input and measure the change.</li>
       <li>Fit the encoder inside the pipeline, with handling for unseen categories.</li>
+      <li>Update the frozen-model code before scikit-learn 1.14, which removes the <code>C</code> argument it sets.</li>
     </ul>
   </div>
 </section>
 
-<p class="cs-stack">Python · pandas · PostgreSQL · scikit-learn · XGBoost · TensorFlow/Keras · PyTorch · SHAP · pytest · Docker</p>
+<p class="cs-stack">Python · pandas · PostgreSQL · scikit-learn · XGBoost · TensorFlow/Keras · PyTorch · SHAP · pytest · GitHub Actions · Docker</p>
 <nav class="cs-pager" aria-label="Case studies">
   <a href="../crypto/">← Previous: Crypto Streaming Platform</a>
   <a href="../#work">Back to all work →</a>
